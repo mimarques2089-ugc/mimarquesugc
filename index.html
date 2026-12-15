@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michelle Marques | Portfólio UGC</title>
 <meta name="description" content="Michelle Marques, criadora UGC em Jacareí. Vídeos naturais e elegantes que transformam produtos em histórias reais para marcas de beleza, casa, moda e mais.">
-<meta name="theme-color" content="#f6efe6">
+<meta name="theme-color" content="#ece1db">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  /* ============ PALETA E BASE (cartão de fidelidade de cafeteria) ============ */
+  /* ============ PALETA E BASE (identidade: nude #ece1db, azul-marinho #214669, rosa #f275a8) ============
+     Os nomes das variáveis vieram do modelo antigo: creme = nude, cafe = azul-marinho, verde e vermelho = rosa. */
   :root{
-    --creme:#f6efe6;
-    --papel:#fffdf9;
-    --cafe:#6b4a35;
-    --cafe-escuro:#3d2a1e;
-    --verde:#4f7a54;
-    --verde-escuro:#3e6343;
-    --vermelho:#c5533f;
-    --vermelho-escuro:#a8412f;
-    --texto:#3d2a1e;
-    --texto-suave:#6a5242;
-    --tracejado:2px dashed rgba(107,74,53,.42);
+    --creme:#ece1db;
+    --papel:#faf6f3;
+    --cafe:#214669;
+    --cafe-escuro:#16304a;
+    --verde:#f275a8;
+    --verde-escuro:#a8336a;
+    --vermelho:#f275a8;
+    --vermelho-escuro:#a8336a;
+    --texto:#16304a;
+    --texto-suave:#4a5d72;
+    --tracejado:2px dashed rgba(33,70,105,.42);
     --raio:20px;
-    --sombra:0 10px 30px -18px rgba(61,42,30,.45);
+    --sombra:0 10px 30px -18px rgba(22,48,74,.45);
     --mao:"Caveat", cursive;
     --corpo:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
@@ -35,7 +36,7 @@
     margin:0;font-family:var(--corpo);color:var(--texto);background:var(--creme);
     line-height:1.6;font-size:1.0625rem;overflow-x:hidden;
     /* textura leve de papel, sem imagem */
-    background-image:radial-gradient(rgba(107,74,53,.06) 1px, transparent 1px);
+    background-image:radial-gradient(rgba(33,70,105,.06) 1px, transparent 1px);
     background-size:18px 18px;
   }
   img{max-width:100%;display:block}
@@ -64,7 +65,7 @@
   .btn-cafe{background:var(--cafe);color:#fff;box-shadow:0 6px 0 -2px var(--cafe-escuro)}
   .btn-cafe:hover{background:var(--cafe-escuro)}
   .btn-verde{background:var(--verde-escuro);color:#fff}
-  .btn-verde:hover{background:#30503a}
+  .btn-verde:hover{background:#8c2a58}
   .btn-contorno{background:var(--papel);color:var(--cafe-escuro);border:2px dashed var(--cafe)}
   .btn-contorno:hover{background:#fff}
 
@@ -84,7 +85,7 @@
   /* ============ TOPO / MENU ============ */
   .topo{
     position:fixed;inset:0 0 auto 0;z-index:100;
-    background:rgba(246,239,230,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    background:rgba(236,225,219,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     border-bottom:var(--tracejado);
   }
   .topo nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
@@ -92,7 +93,7 @@
   .logo .mini-selo{width:30px;height:30px;border-radius:50%;border:2px dashed var(--vermelho);display:grid;place-items:center;font-family:var(--mao);color:var(--vermelho);font-size:1.1rem;transform:rotate(-12deg);flex:none}
   .menu{list-style:none;display:flex;gap:.25rem;margin:0;padding:0}
   .menu a{display:block;padding:.5rem .8rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--cafe-escuro)}
-  .menu a:hover{background:rgba(107,74,53,.1)}
+  .menu a:hover{background:rgba(33,70,105,.1)}
   .menu .menu-cta{background:var(--cafe);color:#fff}
   .menu .menu-cta:hover{background:var(--cafe-escuro)}
   .menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:var(--tracejado);background:var(--papel);cursor:pointer;padding:0;align-items:center;justify-content:center}
@@ -139,10 +140,10 @@
   /* bloco de foto/vídeo genérico: degradê + legenda de formato */
   .midia{
     position:relative;border-radius:16px;overflow:hidden;display:grid;place-items:center;
-    background:linear-gradient(150deg,#e8c9ae 0%,#c99a7a 45%,#8a6249 100%);
+    background:linear-gradient(150deg,#f3e9e4 0%,#e8b9cb 45%,#214669 100%);
   }
   .midia .legenda{
-    position:absolute;left:.7rem;bottom:.7rem;background:rgba(255,253,249,.92);color:var(--cafe-escuro);
+    position:absolute;left:.7rem;bottom:.7rem;background:rgba(250,246,243,.92);color:var(--cafe-escuro);
     font-size:.78rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;border:1px dashed var(--cafe);
   }
   .midia img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
@@ -152,8 +153,8 @@
   .foto-wrap .cartao{padding:14px;transform:rotate(1.5deg)}
   .selo-gratis{
     position:absolute;top:-6px;right:-6px;width:118px;height:118px;border-radius:50%;
-    background:var(--vermelho);color:#fff;display:grid;place-items:center;text-align:center;
-    transform:rotate(-16deg);box-shadow:0 8px 20px -8px rgba(197,83,63,.8);z-index:2;
+    background:var(--vermelho);color:var(--cafe-escuro);display:grid;place-items:center;text-align:center;
+    transform:rotate(-16deg);box-shadow:0 8px 20px -8px rgba(242,117,168,.8);z-index:2;
     outline:2px dashed rgba(255,255,255,.8);outline-offset:-8px;
   }
   .selo-gratis span{font-family:var(--mao);font-size:2.1rem;line-height:.9;font-weight:700}
@@ -171,7 +172,7 @@
     border:2px dashed var(--cor,var(--cafe));color:var(--cor,var(--cafe));
     transform:rotate(var(--r,-6deg));padding:10px;
     font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.15;
-    background:radial-gradient(circle, transparent 60%, rgba(107,74,53,.04) 61%);
+    background:radial-gradient(circle, transparent 60%, rgba(33,70,105,.04) 61%);
     position:relative;
   }
   .carimbo::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid currentColor;opacity:.35}
@@ -196,10 +197,10 @@
     display:flex;flex-direction:column;text-decoration:none;padding:12px;
     transition:transform .25s ease, box-shadow .25s ease;
   }
-  .card-video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 40px -22px rgba(61,42,30,.6)}
+  .card-video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 40px -22px rgba(22,48,74,.6)}
   .card-video .midia{aspect-ratio:9/16;border-radius:14px}
   .play{
-    width:72px;height:72px;border-radius:50%;background:rgba(255,253,249,.94);display:grid;place-items:center;
+    width:72px;height:72px;border-radius:50%;background:rgba(250,246,243,.94);display:grid;place-items:center;
     border:2px dashed var(--vermelho);transition:transform .25s ease;
   }
   .play::before{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--vermelho)}
@@ -215,7 +216,7 @@
   .filtros{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem}
   .filtro{
     font-family:inherit;font-size:.95rem;font-weight:700;padding:.55rem 1.05rem;border-radius:999px;cursor:pointer;
-    background:var(--papel);color:var(--cafe-escuro);border:2px dashed rgba(107,74,53,.5);
+    background:var(--papel);color:var(--cafe-escuro);border:2px dashed rgba(33,70,105,.5);
     transition:background .2s, color .2s, transform .2s;
   }
   .filtro:hover{transform:translateY(-2px)}
@@ -267,12 +268,12 @@
   .campo label{font-weight:700;font-size:.95rem;color:var(--cafe-escuro)}
   .campo input,.campo textarea{
     font:inherit;font-size:1rem;color:var(--texto);background:var(--creme);
-    border:2px dashed rgba(107,74,53,.45);border-radius:12px;padding:.8rem .95rem;width:100%;
+    border:2px dashed rgba(33,70,105,.45);border-radius:12px;padding:.8rem .95rem;width:100%;
   }
   .campo textarea{min-height:130px;resize:vertical}
   .campo input:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--verde);outline-offset:1px;border-style:solid;border-color:var(--verde)}
   .confirmacao{
-    display:none;text-align:center;padding:1.4rem;border:2px dashed var(--verde);border-radius:16px;background:#eef4ec;
+    display:none;text-align:center;padding:1.4rem;border:2px dashed var(--verde);border-radius:16px;background:#fbe8f0;
   }
   .confirmacao.visivel{display:block}
   .confirmacao .mao{font-size:2.2rem;color:var(--verde-escuro);line-height:1;display:block;margin-bottom:.4rem}
@@ -297,7 +298,7 @@
 
   /* ============ CARD DE CAPTURA (mídia kit) ============ */
   .fundo-modal{
-    position:fixed;inset:0;z-index:300;background:rgba(40,27,19,.62);display:none;place-items:center;padding:1.2rem;
+    position:fixed;inset:0;z-index:300;background:rgba(16,32,50,.62);display:none;place-items:center;padding:1.2rem;
   }
   .fundo-modal.aberto{display:grid;animation:fade .3s ease}
   @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -306,12 +307,12 @@
   .modal h2{font-size:1.6rem;margin:.2rem 0 .5rem;padding-right:2rem}
   .modal p{color:var(--texto-suave);font-size:.98rem}
   .modal .selo-mini{
-    width:66px;height:66px;border-radius:50%;background:var(--vermelho);color:#fff;display:grid;place-items:center;
+    width:66px;height:66px;border-radius:50%;background:var(--vermelho);color:var(--cafe-escuro);display:grid;place-items:center;
     font-family:var(--mao);font-size:1.35rem;font-weight:700;transform:rotate(-14deg);outline:2px dashed rgba(255,255,255,.8);outline-offset:-6px;line-height:1;text-align:center;
   }
   .fechar{
     position:absolute;top:.8rem;right:.8rem;width:42px;height:42px;border-radius:50%;
-    border:2px dashed rgba(107,74,53,.5);background:var(--creme);cursor:pointer;font-size:1.4rem;line-height:1;color:var(--cafe-escuro);
+    border:2px dashed rgba(33,70,105,.5);background:var(--creme);cursor:pointer;font-size:1.4rem;line-height:1;color:var(--cafe-escuro);
   }
   .fechar:hover{background:#fff}
 
@@ -431,7 +432,7 @@
           Para trocar: substitua a legenda por
           <img src="sobre.jpg" alt="Michelle Marques em casa gravando um conteúdo" width="800" height="1000" loading="lazy">
         -->
-        <div class="midia" role="img" aria-label="Espaço para a foto da Michelle no dia a dia" style="background:linear-gradient(160deg,#dfe8d9 0%,#9fb89a 50%,#4f7a54 100%)">
+        <div class="midia" role="img" aria-label="Espaço para a foto da Michelle no dia a dia" style="background:linear-gradient(160deg,#f6dbe6 0%,#f2a3c3 50%,#f275a8 100%)">
           <span class="legenda">foto da creator 4:5</span>
         </div>
         <div class="sobre-texto">
@@ -739,10 +740,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const CORES = { cafe: "var(--cafe)", verde: "var(--verde-escuro)", vermelho: "var(--vermelho-escuro)" };
 const DEGRADES = [
-  "linear-gradient(160deg,#f1d9c4 0%,#d49b80 50%,#a35a45 100%)",
-  "linear-gradient(160deg,#e3ead9 0%,#a8bf9c 50%,#4f7a54 100%)",
-  "linear-gradient(160deg,#efe2d2 0%,#b89377 50%,#6b4a35 100%)",
-  "linear-gradient(160deg,#f6e3d8 0%,#e0a493 50%,#c5533f 100%)"
+  "linear-gradient(160deg,#f3e9e4 0%,#f2a3c3 50%,#f275a8 100%)",
+  "linear-gradient(160deg,#dfe4ea 0%,#7d93ab 50%,#214669 100%)",
+  "linear-gradient(160deg,#ece1db 0%,#d9a9bd 50%,#a8336a 100%)",
+  "linear-gradient(160deg,#f6dbe6 0%,#9a8fb0 50%,#214669 100%)"
 ];
 const fmt = (n) => n.toLocaleString("pt-BR");
 const numeroHTML = (m) => m.valor === null || m.valor === undefined
