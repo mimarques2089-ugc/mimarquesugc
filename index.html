@@ -189,8 +189,8 @@
   /* carimbo com logo: a logo fica centralizada dentro do círculo */
   .carimbo.tem-logo{width:112px;height:112px;padding:22px;background:#fff}
   .carimbo.tem-logo img{width:100%;height:100%;object-fit:contain}
-  .carimbo.fundo-escuro{background:var(--cafe)}
-  .carimbo.fundo-escuro::after{border-color:#fff}
+  /* logos brancas: pintadas de azul-marinho para aparecerem no fundo branco */
+  .carimbo.logo-branca img{filter:brightness(0) invert(23%) sepia(40%) saturate(700%) hue-rotate(170deg)}
 
   /* ============ 2. SOBRE ============ */
   .sobre-cartao{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;padding:2.5rem;align-items:center}
@@ -470,7 +470,7 @@
             <li>Uma rodada de ajuste inclusa</li>
             <li>Entrega em até 72 horas úteis</li>
           </ul>
-          <p class="assinatura">Michelle Marques<small>com carinho, Mi</small></p>
+          <p class="assinatura">com carinho, Mi</p>
         </div>
       </div>
     </div>
@@ -649,15 +649,15 @@ const CAPA_NUMEROS = [
 
 /* Doze marcas que viram carimbos. "cor" é a cor do tracejado: cafe (azul-marinho) ou vermelho (rosa).
    "logo": arquivo da logo dentro da pasta logos. Sem logo, o carimbo mostra o nome escrito.
-   "escuro: true" pinta o fundo do carimbo de azul-marinho, para logos brancas aparecerem. */
+   "branca: true" pinta de azul-marinho uma logo que é branca, para ela aparecer no fundo branco. */
 const MARCAS = [
   { nome: "L'Oréal",         cor: "cafe",     logo: "logos/loreal.svg" },
   { nome: "Theoric",         cor: "vermelho", logo: "logos/theoric.svg" },
   { nome: "Pantene",         cor: "cafe",     logo: "logos/pantene.svg" },
   { nome: "Hoomy",           cor: "vermelho", logo: "logos/hoomy.png" },
-  { nome: "Azulim",          cor: "cafe",     logo: "logos/azulim.webp", escuro: true },
+  { nome: "Azulim",          cor: "cafe",     logo: "logos/azulim.webp", branca: true },
   { nome: "Better Life",     cor: "vermelho", logo: "logos/betterlife.png" },
-  { nome: "Authentic Nutri", cor: "cafe",     logo: "logos/authentic-nutri.png", escuro: true },
+  { nome: "Authentic Nutri", cor: "cafe",     logo: "logos/authentic-nutri.png", branca: true },
   { nome: "Saviora",         cor: "vermelho", logo: "logos/saviora.avif" },
   { nome: "MaxMilhas",       cor: "cafe",     logo: "logos/maxmilhas.png" },
   { nome: "Giorno",          cor: "vermelho", logo: "logos/giorno.png" },
@@ -781,7 +781,7 @@ $("#numeros-capa").innerHTML = CAPA_NUMEROS.map((m) =>
 const giros = [-8, 5, -3, 9, -6, 3, -10, 6, -4, 8, -7, 4];
 const carimbos = MARCAS.map((m, i) =>
   m.logo
-    ? `<li class="carimbo tem-logo${m.escuro ? " fundo-escuro" : ""}" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></li>`
+    ? `<li class="carimbo tem-logo${m.branca ? " logo-branca" : ""}" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></li>`
     : `<li class="carimbo" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}">${esc(m.nome)}</li>`).join("");
 $("#trilho-marcas").innerHTML =
   `<ul class="grupo-carimbos">${carimbos}</ul><ul class="grupo-carimbos" aria-hidden="true">${carimbos}</ul>`;
