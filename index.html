@@ -124,10 +124,14 @@
   .cabecalho p{color:var(--texto-suave);margin-top:.9rem}
   .centro{text-align:center;margin-inline:auto}
   /* palavra do título em letra à mão, maior e em rosa (como nas capas de reels) */
+  /* a palavra continua a frase do lado, bem maior, inclinada e descendo um pouco abaixo da linha */
+  .titulo-assinado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.12em}
+  .cabecalho:has(.titulo-assinado){max-width:none}
   .palavra-mao{
-    font-family:var(--mao);font-weight:700;font-size:1.5em;line-height:.8;letter-spacing:0;
-    color:#d9488a;display:inline-block;transform:rotate(-3deg);margin-left:.08em;
+    font-family:var(--mao);font-weight:700;font-size:2.3em;line-height:.7;letter-spacing:0;
+    color:#d9488a;display:inline-block;transform:translateY(.42em) rotate(-6deg);transform-origin:left center;margin-left:-.05em;
   }
+  .cabecalho:has(.titulo-assinado) p{margin-top:2.4rem}
 
   /* ============ 1. CAPA ============ */
   .capa{padding:0}
@@ -358,6 +362,9 @@
     .capa-foto .selo-gratis{top:calc(68px + 1rem);right:1rem;bottom:auto}
     .capa-texto{margin-top:-6.5rem}
     .capa h1{font-size:clamp(3.2rem,16.5vw,7rem)}
+    /* no celular a palavra à mão desce para a linha de baixo, encostada à direita */
+    .palavra-mao{font-size:2.1em;margin-left:auto;margin-top:-.1em;transform:translateY(.12em) rotate(-6deg);transform-origin:right center}
+    .cabecalho:has(.titulo-assinado) p{margin-top:3.2rem}
     .sobre-cartao{grid-template-columns:1fr;padding:1.6rem;gap:2rem}
     .sobre-cartao .midia{max-width:360px;width:100%;margin-inline:auto}
     .destaques-grid{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
@@ -485,7 +492,7 @@
   <section id="destaques" aria-labelledby="titulo-destaques">
     <div class="container">
       <div class="cabecalho revelar">
-        <h2 id="titulo-destaques">Os vídeos que mais <span class="palavra-mao">performaram</span></h2>
+        <h2 id="titulo-destaques" class="titulo-assinado">Os vídeos que mais <span class="palavra-mao">performaram</span></h2>
         <p>Toque no card para abrir o vídeo no Instagram.</p>
       </div>
       <!-- Os três cards são criados pelo array DESTAQUES no script (link e capa ficam lá) -->
