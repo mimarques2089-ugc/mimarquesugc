@@ -125,12 +125,22 @@
   .centro{text-align:center;margin-inline:auto}
 
   /* ============ 1. CAPA ============ */
-  .capa{padding:calc(68px + 3.5rem) 0 0}
-  .capa-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
-  .capa .ola{font-size:clamp(1.8rem,4vw,2.4rem);color:var(--vermelho-escuro);line-height:1;display:block;margin-bottom:.4rem}
-  .capa h1{font-size:clamp(3rem,10vw,6.4rem);font-weight:900;letter-spacing:-.045em;line-height:.92}
+  .capa{padding:0}
+  /* primeira dobra: foto inteira à direita, nome bem grande por cima, à esquerda */
+  .capa-palco{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:calc(68px + 2rem) 0 3rem;overflow:hidden}
+  .capa-foto{position:absolute;top:0;right:0;bottom:0;width:62%;margin:0;z-index:0}
+  .capa-foto img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    /* esfuma a borda esquerda da foto no fundo nude, sem moldura */
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 32%);
+    mask-image:linear-gradient(to right,transparent 0,#000 32%);
+  }
+  .capa-foto .selo-gratis{top:auto;right:6%;bottom:9%}
+  .capa-texto{position:relative;z-index:1}
+  .capa .ola{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--vermelho-escuro);line-height:1;display:block;margin-bottom:.5rem}
+  .capa h1{font-size:clamp(3.4rem,12.5vw,11.5rem);font-weight:900;letter-spacing:-.055em;line-height:.84;margin-left:-.05em}
   .capa h1 span{display:block;color:var(--cafe)}
-  .capa .lead{font-size:clamp(1.1rem,2.2vw,1.3rem);max-width:520px;margin:1.4rem 0 1.8rem;color:var(--texto-suave)}
+  .capa .lead{font-size:clamp(1.05rem,2vw,1.25rem);max-width:460px;margin:1.5rem 0 1.6rem;color:var(--texto-suave)}
   .botoes{display:flex;flex-wrap:wrap;gap:.8rem}
   .numeros-capa{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:520px}
   .numeros-capa li{background:var(--papel);border:var(--tracejado);border-radius:16px;padding:.9rem .8rem;text-align:center}
@@ -332,8 +342,16 @@
   }
   @media (max-width:860px){
     section{padding:4.2rem 0}
-    .capa-grid{grid-template-columns:1fr;gap:2.5rem}
-    .foto-wrap{max-width:380px;margin-inline:auto;width:100%}
+    /* no celular a foto fica em cima, inteira, e o nome sobe por cima do fim dela */
+    .capa-palco{display:block;min-height:0;padding:0 0 2.5rem}
+    .capa-foto{position:relative;width:100%;height:72vh;height:72svh;max-height:640px}
+    .capa-foto img{
+      -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+      mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+    }
+    .capa-foto .selo-gratis{top:calc(68px + 1rem);right:1rem;bottom:auto}
+    .capa-texto{margin-top:-6.5rem}
+    .capa h1{font-size:clamp(3.2rem,16.5vw,7rem)}
     .sobre-cartao{grid-template-columns:1fr;padding:1.6rem;gap:2rem}
     .sobre-cartao .midia{max-width:360px;width:100%;margin-inline:auto}
     .destaques-grid{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
@@ -392,8 +410,19 @@
 
   <!-- ============ 1. CAPA ============ -->
   <section class="capa" id="inicio" aria-labelledby="titulo-capa">
-    <div class="container capa-grid">
-      <div class="revelar">
+    <div class="capa-palco">
+      <!--
+        FOTO DA CAPA (inteira, sem moldura, ocupando o lado direito)
+        Para trocar: salve a nova foto na mesma pasta do index.html e troque "foto-mi.jpg" abaixo
+        pelo nome do arquivo. Use foto vertical, com fundo claro, de até 300 KB.
+        "object-position" escolhe que parte da foto aparece: o segundo número sobe (menor) ou desce (maior) o enquadramento.
+      -->
+      <figure class="capa-foto">
+        <img src="foto-mi.jpg" alt="Michelle Marques sorrindo, de camisa branca, com a mão no queixo" width="864" height="1296" fetchpriority="high" style="object-position:50% 22%">
+        <div class="selo-gratis" aria-hidden="true"><div><span>10ª grátis</span><small>cartão UGC</small></div></div>
+      </figure>
+
+      <div class="container capa-texto revelar">
         <span class="mao ola">Prazer, eu sou a Mi! ✨</span>
         <h1 id="titulo-capa">Michelle <span>Marques</span></h1>
         <p class="lead">Criadora UGC que transforma produtos em histórias reais, com naturalidade e uma estética feminina e elegante que conecta a sua marca às pessoas.</p>
@@ -404,22 +433,6 @@
         <!-- Números da capa: vêm do array CAPA_NUMEROS no script -->
         <ul class="numeros-capa" id="numeros-capa" aria-label="Números rápidos"></ul>
       </div>
-
-      <figure class="foto-wrap revelar">
-        <div class="cartao">
-          <!--
-            FOTO DA CAPA (formato 4:5)
-            Para trocar pela sua foto real: coloque o arquivo na mesma pasta do index.html
-            e substitua a linha da legenda abaixo por:
-            <img src="minha-foto.jpg" alt="Michelle Marques sorrindo segurando um produto" width="800" height="1000" loading="eager">
-            Dica: use JPG ou WEBP com até 200 KB para abrir rápido no celular.
-          -->
-          <div class="midia">
-            <img src="foto-mi.jpg" alt="Michelle Marques sorrindo, de camisa branca, com a mão no queixo" width="864" height="1296" fetchpriority="high" style="object-position:50% 30%">
-          </div>
-        </div>
-        <div class="selo-gratis" aria-hidden="true"><div><span>10ª grátis</span><small>cartão UGC</small></div></div>
-      </figure>
     </div>
 
     <!-- Faixa de marcas: doze carimbos, vindos do array MARCAS no script -->
