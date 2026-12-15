@@ -126,7 +126,7 @@
   /* palavra do título em letra à mão, maior e em rosa (como nas capas de reels) */
   /* a palavra continua a frase do lado, bem maior, inclinada e descendo um pouco abaixo da linha */
   .titulo-assinado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.12em}
-  .cabecalho:has(.titulo-assinado){max-width:none}
+  .cabecalho:has(.titulo-assinado){max-width:none;margin-bottom:4rem}
   .palavra-mao{
     font-family:var(--mao);font-weight:700;font-size:2.3em;line-height:.7;letter-spacing:0;
     color:#d9488a;display:inline-block;transform:translateY(.42em) rotate(-6deg);transform-origin:left center;margin-left:-.05em;
@@ -493,7 +493,6 @@
     <div class="container">
       <div class="cabecalho revelar">
         <h2 id="titulo-destaques" class="titulo-assinado">Os vídeos que mais <span class="palavra-mao">performaram</span></h2>
-        <p>Toque no card para abrir o vídeo no Instagram.</p>
       </div>
       <!-- Os três cards são criados pelo array DESTAQUES no script (link e capa ficam lá) -->
       <div class="destaques-grid" id="destaques-grid"></div>
