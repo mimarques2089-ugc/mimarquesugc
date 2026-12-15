@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michelle Marques | Portfólio UGC</title>
+<meta name="description" content="Michelle Marques, criadora UGC em Jacareí. Vídeos naturais e elegantes que transformam produtos em histórias reais para marcas de beleza, casa, moda e mais.">
+<meta name="theme-color" content="#f6efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ============ PALETA E BASE (cartão de fidelidade de cafeteria) ============ */
+  :root{
+    --creme:#f6efe6;
+    --papel:#fffdf9;
+    --cafe:#6b4a35;
+    --cafe-escuro:#3d2a1e;
+    --verde:#4f7a54;
+    --verde-escuro:#3e6343;
+    --vermelho:#c5533f;
+    --vermelho-escuro:#a8412f;
+    --texto:#3d2a1e;
+    --texto-suave:#6a5242;
+    --tracejado:2px dashed rgba(107,74,53,.42);
+    --raio:20px;
+    --sombra:0 10px 30px -18px rgba(61,42,30,.45);
+    --mao:"Caveat", cursive;
+    --corpo:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{
+    margin:0;font-family:var(--corpo);color:var(--texto);background:var(--creme);
+    line-height:1.6;font-size:1.0625rem;overflow-x:hidden;
+    /* textura leve de papel, sem imagem */
+    background-image:radial-gradient(rgba(107,74,53,.06) 1px, transparent 1px);
+    background-size:18px 18px;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em;color:var(--cafe-escuro)}
+  p{margin:0 0 1em}
+  .container{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+  .mao{font-family:var(--mao);font-weight:700}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* foco visível no teclado */
+  :focus{outline:none}
+  :focus-visible{outline:3px solid var(--vermelho);outline-offset:3px;border-radius:8px}
+
+  .pular{position:absolute;left:1rem;top:-60px;background:var(--cafe);color:#fff;padding:.6rem 1rem;border-radius:10px;z-index:200;text-decoration:none;font-weight:700}
+  .pular:focus{top:1rem}
+
+  /* ============ BOTÕES ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.9rem 1.4rem;border-radius:999px;font-weight:700;font-size:1rem;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-cafe{background:var(--cafe);color:#fff;box-shadow:0 6px 0 -2px var(--cafe-escuro)}
+  .btn-cafe:hover{background:var(--cafe-escuro)}
+  .btn-verde{background:var(--verde-escuro);color:#fff}
+  .btn-verde:hover{background:#30503a}
+  .btn-contorno{background:var(--papel);color:var(--cafe-escuro);border:2px dashed var(--cafe)}
+  .btn-contorno:hover{background:#fff}
+
+  /* ============ CARTÃO DESTACÁVEL (bloco padrão) ============ */
+  .cartao{
+    position:relative;background:var(--papel);border:var(--tracejado);border-radius:var(--raio);
+    box-shadow:var(--sombra);
+  }
+  /* picotes laterais, como cartão de destacar */
+  .cartao.picote::before,.cartao.picote::after{
+    content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;
+    background:var(--creme);border:var(--tracejado);transform:translateY(-50%);
+  }
+  .cartao.picote::before{left:-14px;clip-path:inset(0 0 0 50%)}
+  .cartao.picote::after{right:-14px;clip-path:inset(0 50% 0 0)}
+
+  /* ============ TOPO / MENU ============ */
+  .topo{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    background:rgba(246,239,230,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:var(--tracejado);
+  }
+  .topo nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+  .logo{font-weight:900;font-size:1.15rem;text-decoration:none;color:var(--cafe-escuro);display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+  .logo .mini-selo{width:30px;height:30px;border-radius:50%;border:2px dashed var(--vermelho);display:grid;place-items:center;font-family:var(--mao);color:var(--vermelho);font-size:1.1rem;transform:rotate(-12deg);flex:none}
+  .menu{list-style:none;display:flex;gap:.25rem;margin:0;padding:0}
+  .menu a{display:block;padding:.5rem .8rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--cafe-escuro)}
+  .menu a:hover{background:rgba(107,74,53,.1)}
+  .menu .menu-cta{background:var(--cafe);color:#fff}
+  .menu .menu-cta:hover{background:var(--cafe-escuro)}
+  .menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:var(--tracejado);background:var(--papel);cursor:pointer;padding:0;align-items:center;justify-content:center}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2.5px;background:var(--cafe-escuro);border-radius:2px;position:relative;transition:transform .25s ease, background .25s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+  .menu-btn span::before{top:-7px}
+  .menu-btn span::after{top:7px}
+  .menu-btn[aria-expanded="true"] span{background:transparent}
+  .menu-btn[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+  @media (max-width:900px){
+    .menu-btn{display:inline-flex}
+    .menu{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:.25rem;
+      background:var(--papel);border-bottom:var(--tracejado);padding:1rem 1.25rem 1.5rem;
+      display:none;
+    }
+    .menu.aberto{display:flex}
+    .menu a{padding:.85rem 1rem;font-size:1.05rem}
+  }
+
+  /* ============ SEÇÕES ============ */
+  section{padding:5.5rem 0}
+  .cabecalho{max-width:680px;margin-bottom:2.75rem}
+  .cabecalho .mao{display:block;color:var(--vermelho-escuro);font-size:1.7rem;line-height:1;margin-bottom:.35rem}
+  .cabecalho h2{font-size:clamp(2rem,5vw,3rem)}
+  .cabecalho p{color:var(--texto-suave);margin-top:.9rem}
+  .centro{text-align:center;margin-inline:auto}
+
+  /* ============ 1. CAPA ============ */
+  .capa{padding:calc(68px + 3.5rem) 0 0}
+  .capa-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+  .capa .ola{font-size:clamp(1.8rem,4vw,2.4rem);color:var(--vermelho-escuro);line-height:1;display:block;margin-bottom:.4rem}
+  .capa h1{font-size:clamp(3rem,10vw,6.4rem);font-weight:900;letter-spacing:-.045em;line-height:.92}
+  .capa h1 span{display:block;color:var(--cafe)}
+  .capa .lead{font-size:clamp(1.1rem,2.2vw,1.3rem);max-width:520px;margin:1.4rem 0 1.8rem;color:var(--texto-suave)}
+  .botoes{display:flex;flex-wrap:wrap;gap:.8rem}
+  .numeros-capa{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:520px}
+  .numeros-capa li{background:var(--papel);border:var(--tracejado);border-radius:16px;padding:.9rem .8rem;text-align:center}
+  .numeros-capa strong{display:block;font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:900;color:var(--verde-escuro);line-height:1.1}
+  .numeros-capa span{font-size:.85rem;color:var(--texto-suave);line-height:1.25;display:block;margin-top:.2rem}
+
+  /* bloco de foto/vídeo genérico: degradê + legenda de formato */
+  .midia{
+    position:relative;border-radius:16px;overflow:hidden;display:grid;place-items:center;
+    background:linear-gradient(150deg,#e8c9ae 0%,#c99a7a 45%,#8a6249 100%);
+  }
+  .midia .legenda{
+    position:absolute;left:.7rem;bottom:.7rem;background:rgba(255,253,249,.92);color:var(--cafe-escuro);
+    font-size:.78rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;border:1px dashed var(--cafe);
+  }
+  .midia img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+
+  .foto-wrap{position:relative;padding:14px;margin:0}
+  .foto-wrap .midia{aspect-ratio:4/5}
+  .foto-wrap .cartao{padding:14px;transform:rotate(1.5deg)}
+  .selo-gratis{
+    position:absolute;top:-6px;right:-6px;width:118px;height:118px;border-radius:50%;
+    background:var(--vermelho);color:#fff;display:grid;place-items:center;text-align:center;
+    transform:rotate(-16deg);box-shadow:0 8px 20px -8px rgba(197,83,63,.8);z-index:2;
+    outline:2px dashed rgba(255,255,255,.8);outline-offset:-8px;
+  }
+  .selo-gratis span{font-family:var(--mao);font-size:2.1rem;line-height:.9;font-weight:700}
+  .selo-gratis small{display:block;font-family:var(--corpo);font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:.15rem}
+
+  /* faixa de marcas: 12 carimbos */
+  .faixa-marcas{margin-top:4rem;border-block:var(--tracejado);background:var(--papel);overflow:hidden;padding:1.1rem 0}
+  .faixa-titulo{text-align:center;font-family:var(--mao);font-size:1.4rem;color:var(--cafe);margin:0 0 .6rem}
+  .trilho{display:flex;width:max-content;gap:1.1rem;animation:desliza 45s linear infinite}
+  .faixa-marcas:hover .trilho{animation-play-state:paused}
+  .grupo-carimbos{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0 .55rem}
+  @keyframes desliza{to{transform:translateX(-50%)}}
+  .carimbo{
+    width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;
+    border:2px dashed var(--cor,var(--cafe));color:var(--cor,var(--cafe));
+    transform:rotate(var(--r,-6deg));padding:10px;
+    font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.15;
+    background:radial-gradient(circle, transparent 60%, rgba(107,74,53,.04) 61%);
+    position:relative;
+  }
+  .carimbo::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid currentColor;opacity:.35}
+
+  /* ============ 2. SOBRE ============ */
+  .sobre-cartao{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;padding:2.5rem;align-items:center}
+  .sobre-cartao .midia{aspect-ratio:4/5}
+  .sobre-texto p{color:var(--texto-suave)}
+  .sobre-texto .destaque{color:var(--texto);font-weight:600;font-size:1.12rem}
+  .promessas{list-style:none;padding:0;margin:1.6rem 0;display:grid;gap:.7rem}
+  .promessas li{display:flex;gap:.8rem;align-items:center;font-weight:600;color:var(--cafe-escuro)}
+  .promessas li::before{
+    content:"✓";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    border:2px dashed var(--verde);color:var(--verde-escuro);font-weight:900;transform:rotate(-10deg);
+  }
+  .assinatura{font-family:var(--mao);font-size:2.4rem;color:var(--cafe);line-height:1;margin:0}
+  .assinatura small{display:block;font-size:1.3rem;color:var(--texto-suave)}
+
+  /* ============ 3. DESTAQUES ============ */
+  .destaques-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card-video{
+    display:flex;flex-direction:column;text-decoration:none;padding:12px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card-video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 40px -22px rgba(61,42,30,.6)}
+  .card-video .midia{aspect-ratio:9/16;border-radius:14px}
+  .play{
+    width:72px;height:72px;border-radius:50%;background:rgba(255,253,249,.94);display:grid;place-items:center;
+    border:2px dashed var(--vermelho);transition:transform .25s ease;
+  }
+  .play::before{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--vermelho)}
+  .card-video:hover .play{transform:scale(1.08)}
+  .card-video .info{padding:1.1rem .5rem .5rem}
+  .card-video .numero{font-size:2.6rem;font-weight:900;color:var(--verde-escuro);line-height:1;letter-spacing:-.03em}
+  .card-video .rotulo{font-family:var(--mao);font-size:1.4rem;color:var(--vermelho-escuro);line-height:1.1}
+  .card-video h3{font-size:1.15rem;margin:.7rem 0 .3rem}
+  .card-video .contexto{font-size:.95rem;color:var(--texto-suave);margin:0}
+  .card-video .abrir{margin-top:.7rem;font-size:.85rem;font-weight:700;color:var(--cafe);text-decoration:underline;text-underline-offset:3px}
+
+  /* ============ 4. TRABALHOS ============ */
+  .filtros{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem}
+  .filtro{
+    font-family:inherit;font-size:.95rem;font-weight:700;padding:.55rem 1.05rem;border-radius:999px;cursor:pointer;
+    background:var(--papel);color:var(--cafe-escuro);border:2px dashed rgba(107,74,53,.5);
+    transition:background .2s, color .2s, transform .2s;
+  }
+  .filtro:hover{transform:translateY(-2px)}
+  .filtro[aria-pressed="true"]{background:var(--cafe);color:#fff;border-style:solid;border-color:var(--cafe)}
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;list-style:none;margin:0;padding:0}
+  .trabalho{padding:10px;animation:aparece .4s ease both}
+  .trabalho[hidden]{display:none}
+  @keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .trabalho .midia{aspect-ratio:4/5;border-radius:12px}
+  .trabalho .tag{display:inline-block;margin:.8rem .3rem .3rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-escuro)}
+  .trabalho h3{font-size:1rem;margin:0 .3rem .2rem}
+  .trabalho p{font-size:.88rem;color:var(--texto-suave);margin:0 .3rem .3rem}
+
+  /* ============ 5. SERVIÇOS ============ */
+  .servicos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;list-style:none;padding:0;margin:0}
+  .servico{padding:1.8rem 1.6rem}
+  .servico .num{
+    width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:1rem;
+    border:2px dashed var(--vermelho);color:var(--vermelho-escuro);font-weight:900;font-size:1.05rem;transform:rotate(-8deg);
+  }
+  .servico:nth-child(even) .num{border-color:var(--verde);color:var(--verde-escuro);transform:rotate(7deg)}
+  .servico h3{font-size:1.25rem;margin-bottom:.5rem}
+  .servico p{color:var(--texto-suave);margin:0;font-size:.98rem}
+
+  /* ============ 6. NÚMEROS E DEPOIMENTOS ============ */
+  .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;list-style:none;padding:0;margin:0 0 3.5rem}
+  .metrica{padding:1.6rem 1rem;text-align:center}
+  .metrica strong{display:block;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:900;color:var(--cafe);line-height:1;letter-spacing:-.03em}
+  .metrica span{display:block;margin-top:.5rem;color:var(--texto-suave);font-weight:600;font-size:.95rem}
+  .subtitulo{font-family:var(--mao);font-size:2rem;color:var(--vermelho-escuro);margin:0 0 1.2rem;font-weight:700}
+  .resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;list-style:none;padding:0;margin:0 0 3.5rem}
+  .resultado{padding:1.6rem}
+  .resultado .marca{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-escuro)}
+  .resultado strong{display:block;font-size:2.3rem;font-weight:900;color:var(--cafe-escuro);margin:.4rem 0 .2rem;line-height:1}
+  .resultado p{margin:0;color:var(--texto-suave);font-size:.95rem}
+  .depoimentos{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;list-style:none;padding:0;margin:0}
+  .depoimento{padding:1.8rem 1.8rem 1.5rem;margin:0}
+  .depoimento blockquote{margin:0 0 1.2rem;font-size:1.05rem;color:var(--texto)}
+  .depoimento blockquote::before{content:"“";display:block;font-family:var(--mao);font-size:4rem;line-height:.6;color:var(--vermelho);margin-bottom:.3rem}
+  .depoimento figcaption{display:flex;align-items:center;gap:.8rem}
+  .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--verde-escuro)}
+  .depoimento figcaption strong{display:block;color:var(--cafe-escuro)}
+  .depoimento figcaption span{font-size:.9rem;color:var(--texto-suave)}
+
+  /* ============ 7. CONTATO ============ */
+  .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+  .form{padding:2rem}
+  .campo{display:grid;gap:.35rem;margin-bottom:1.1rem}
+  .campo label{font-weight:700;font-size:.95rem;color:var(--cafe-escuro)}
+  .campo input,.campo textarea{
+    font:inherit;font-size:1rem;color:var(--texto);background:var(--creme);
+    border:2px dashed rgba(107,74,53,.45);border-radius:12px;padding:.8rem .95rem;width:100%;
+  }
+  .campo textarea{min-height:130px;resize:vertical}
+  .campo input:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--verde);outline-offset:1px;border-style:solid;border-color:var(--verde)}
+  .confirmacao{
+    display:none;text-align:center;padding:1.4rem;border:2px dashed var(--verde);border-radius:16px;background:#eef4ec;
+  }
+  .confirmacao.visivel{display:block}
+  .confirmacao .mao{font-size:2.2rem;color:var(--verde-escuro);line-height:1;display:block;margin-bottom:.4rem}
+  .canais{display:grid;gap:.9rem}
+  .canal{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;text-decoration:none;transition:transform .2s ease}
+  .canal:hover{transform:translateX(6px)}
+  .canal .icone{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff}
+  .canal .icone svg{width:24px;height:24px}
+  .canal strong{display:block;color:var(--cafe-escuro)}
+  .canal span{color:var(--texto-suave);font-size:.95rem;word-break:break-word}
+  .cidade{margin-top:1.2rem;font-family:var(--mao);font-size:1.6rem;color:var(--cafe)}
+
+  /* ============ 8. RODAPÉ ============ */
+  .rodape{border-top:var(--tracejado);background:var(--papel);padding:2.5rem 0}
+  .rodape .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem}
+  .rodape .nome{font-weight:900;font-size:1.2rem;color:var(--cafe-escuro)}
+  .redes{display:flex;gap:.6rem;list-style:none;margin:0;padding:0}
+  .redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--cafe);color:var(--cafe-escuro);transition:background .2s,color .2s}
+  .redes a:hover{background:var(--cafe);color:#fff}
+  .redes svg{width:20px;height:20px}
+  .rodape small{color:var(--texto-suave);font-size:.9rem}
+
+  /* ============ CARD DE CAPTURA (mídia kit) ============ */
+  .fundo-modal{
+    position:fixed;inset:0;z-index:300;background:rgba(40,27,19,.62);display:none;place-items:center;padding:1.2rem;
+  }
+  .fundo-modal.aberto{display:grid;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{width:min(440px,100%);padding:2.2rem 1.8rem 1.8rem;position:relative;max-height:calc(100vh - 2.4rem);overflow:auto;animation:sobe .35s ease}
+  @keyframes sobe{from{transform:translateY(20px) scale(.97)}to{transform:none}}
+  .modal h2{font-size:1.6rem;margin:.2rem 0 .5rem;padding-right:2rem}
+  .modal p{color:var(--texto-suave);font-size:.98rem}
+  .modal .selo-mini{
+    width:66px;height:66px;border-radius:50%;background:var(--vermelho);color:#fff;display:grid;place-items:center;
+    font-family:var(--mao);font-size:1.35rem;font-weight:700;transform:rotate(-14deg);outline:2px dashed rgba(255,255,255,.8);outline-offset:-6px;line-height:1;text-align:center;
+  }
+  .fechar{
+    position:absolute;top:.8rem;right:.8rem;width:42px;height:42px;border-radius:50%;
+    border:2px dashed rgba(107,74,53,.5);background:var(--creme);cursor:pointer;font-size:1.4rem;line-height:1;color:var(--cafe-escuro);
+  }
+  .fechar:hover{background:#fff}
+
+  /* ============ ANIMAÇÃO DE ENTRADA ============ */
+  .js .revelar{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .js .revelar.visivel{opacity:1;transform:none}
+
+  /* ============ RESPONSIVO ============ */
+  @media (max-width:1000px){
+    .galeria{grid-template-columns:repeat(3,1fr)}
+    .metricas{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    section{padding:4.2rem 0}
+    .capa-grid{grid-template-columns:1fr;gap:2.5rem}
+    .foto-wrap{max-width:380px;margin-inline:auto;width:100%}
+    .sobre-cartao{grid-template-columns:1fr;padding:1.6rem;gap:2rem}
+    .sobre-cartao .midia{max-width:360px;width:100%;margin-inline:auto}
+    .destaques-grid{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
+    .servicos-grid,.resultados{grid-template-columns:1fr 1fr}
+    .depoimentos{grid-template-columns:1fr}
+    .contato-grid{grid-template-columns:1fr}
+    .galeria{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .container{width:calc(100% - 2rem)}
+    .servicos-grid,.resultados{grid-template-columns:1fr}
+    .numeros-capa{gap:.5rem}
+    .numeros-capa li{padding:.75rem .4rem}
+    .numeros-capa span{font-size:.75rem}
+    .galeria{gap:.8rem}
+    .trabalho{padding:7px}
+    .form{padding:1.4rem}
+    .selo-gratis{width:96px;height:96px}
+    .selo-gratis span{font-size:1.7rem}
+    .carimbo{width:84px;height:84px;font-size:.64rem}
+    .cartao.picote::before,.cartao.picote::after{display:none}
+    .btn{width:100%}
+  }
+
+  /* respeita quem prefere menos movimento */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .trilho{animation:none;width:auto;justify-content:center}
+    .trilho .grupo-carimbos{flex-wrap:wrap;justify-content:center;row-gap:1rem}
+    .trilho .grupo-carimbos[aria-hidden="true"]{display:none}
+    .js .revelar{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ MENU FIXO ============ -->
+<header class="topo">
+  <nav class="container" aria-label="Menu principal">
+    <a class="logo" href="#inicio"><span class="mini-selo" aria-hidden="true">M</span>Michelle Marques</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#destaques">Destaques</a></li>
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#numeros">Números</a></li>
+      <li><a class="menu-cta" href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+
+  <!-- ============ 1. CAPA ============ -->
+  <section class="capa" id="inicio" aria-labelledby="titulo-capa">
+    <div class="container capa-grid">
+      <div class="revelar">
+        <span class="mao ola">Prazer, eu sou a Mi! ✨</span>
+        <h1 id="titulo-capa">Michelle <span>Marques</span></h1>
+        <p class="lead">Criadora UGC que transforma produtos em histórias reais, com naturalidade e uma estética feminina e elegante que conecta a sua marca às pessoas.</p>
+        <div class="botoes">
+          <a class="btn btn-cafe" href="#contato">Falar comigo</a>
+          <a class="btn btn-contorno" href="#destaques">Ver os trabalhos</a>
+        </div>
+        <!-- Números da capa: vêm do array CAPA_NUMEROS no script -->
+        <ul class="numeros-capa" id="numeros-capa" aria-label="Números rápidos"></ul>
+      </div>
+
+      <figure class="foto-wrap revelar">
+        <div class="cartao">
+          <!--
+            FOTO DA CAPA (formato 4:5)
+            Para trocar pela sua foto real: coloque o arquivo na mesma pasta do index.html
+            e substitua a linha da legenda abaixo por:
+            <img src="minha-foto.jpg" alt="Michelle Marques sorrindo segurando um produto" width="800" height="1000" loading="eager">
+            Dica: use JPG ou WEBP com até 200 KB para abrir rápido no celular.
+          -->
+          <div class="midia" role="img" aria-label="Espaço para a foto da Michelle Marques">
+            <span class="legenda">foto da creator 4:5</span>
+          </div>
+        </div>
+        <div class="selo-gratis" aria-hidden="true"><div><span>10ª grátis</span><small>cartão UGC</small></div></div>
+      </figure>
+    </div>
+
+    <!-- Faixa de marcas: doze carimbos, vindos do array MARCAS no script -->
+    <div class="faixa-marcas" aria-label="Marcas com quem já trabalhei">
+      <p class="faixa-titulo">marcas que já carimbaram o meu cartão</p>
+      <div class="trilho" id="trilho-marcas"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. SOBRE MIM ============ -->
+  <section id="sobre" aria-labelledby="titulo-sobre">
+    <div class="container">
+      <div class="cartao picote sobre-cartao revelar">
+        <!--
+          FOTO DO SOBRE (formato 4:5)
+          Para trocar: substitua a legenda por
+          <img src="sobre.jpg" alt="Michelle Marques em casa gravando um conteúdo" width="800" height="1000" loading="lazy">
+        -->
+        <div class="midia" role="img" aria-label="Espaço para a foto da Michelle no dia a dia" style="background:linear-gradient(160deg,#dfe8d9 0%,#9fb89a 50%,#4f7a54 100%)">
+          <span class="legenda">foto da creator 4:5</span>
+        </div>
+        <div class="sobre-texto">
+          <div class="cabecalho" style="margin-bottom:1.4rem">
+            <span class="mao">sobre mim</span>
+            <h2 id="titulo-sobre">Prazer, eu sou a Mi!</h2>
+          </div>
+          <p class="destaque">Tenho 37 anos, sou casada, mãe e apaixonada por beleza, casa e decor, autocuidado e boas experiências.</p>
+          <p>Acredito que são os detalhes que criam conexões. Como criadora UGC, transformo produtos em histórias reais, unindo criatividade, naturalidade e uma estética feminina e elegante.</p>
+          <p>Meu objetivo é criar conteúdos que despertam curiosidade, geram identificação e fazem quem assiste pensar: “Eu também quero viver essa experiência!”</p>
+          <p>Porque um bom conteúdo vai além da propaganda: ele conecta marcas e pessoas. 🩷</p>
+          <ul class="promessas">
+            <li>Roteiro aprovado antes de gravar</li>
+            <li>Uma rodada de ajuste inclusa</li>
+            <li>Entrega em até 72 horas úteis</li>
+          </ul>
+          <p class="assinatura">Michelle Marques<small>com carinho, Mi</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CONTEÚDOS DE DESTAQUE ============ -->
+  <section id="destaques" aria-labelledby="titulo-destaques">
+    <div class="container">
+      <div class="cabecalho revelar">
+        <span class="mao">conteúdos de destaque</span>
+        <h2 id="titulo-destaques">Os vídeos que mais carimbaram resultado</h2>
+        <p>Toque no card para abrir o vídeo no Instagram.</p>
+      </div>
+      <!-- Os três cards são criados pelo array DESTAQUES no script (link e capa ficam lá) -->
+      <div class="destaques-grid" id="destaques-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. TRABALHOS POR NICHO ============ -->
+  <section id="trabalhos" aria-labelledby="titulo-trabalhos">
+    <div class="container">
+      <div class="cabecalho revelar">
+        <span class="mao">trabalhos por nicho</span>
+        <h2 id="titulo-trabalhos">Um pouco de tudo que eu amo criar</h2>
+        <p>Escolha um nicho para ver só os trabalhos dele.</p>
+      </div>
+      <div class="filtros revelar" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
+      <ul class="galeria" id="galeria" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. COMO EU TE AJUDO ============ -->
+  <section id="servicos" aria-labelledby="titulo-servicos">
+    <div class="container">
+      <div class="cabecalho revelar">
+        <span class="mao">como eu te ajudo</span>
+        <h2 id="titulo-servicos">Escolha o seu combo</h2>
+        <p>Do roteiro à entrega, cada formato pensado para a sua marca vender com verdade.</p>
+      </div>
+      <ul class="servicos-grid" id="servicos-grid"></ul>
+    </div>
+  </section>
+
+  <!-- ============ 6. NÚMEROS E DEPOIMENTOS ============ -->
+  <section id="numeros" aria-labelledby="titulo-numeros">
+    <div class="container">
+      <div class="cabecalho revelar">
+        <span class="mao">números e depoimentos</span>
+        <h2 id="titulo-numeros">O que já ficou carimbado</h2>
+      </div>
+      <ul class="metricas" id="metricas"></ul>
+
+      <p class="subtitulo revelar">resultados de campanha</p>
+      <ul class="resultados" id="resultados"></ul>
+
+      <p class="subtitulo revelar">o que as marcas dizem</p>
+      <ul class="depoimentos" id="depoimentos"></ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. BORA CRIAR JUNTOS ============ -->
+  <section id="contato" aria-labelledby="titulo-contato">
+    <div class="container">
+      <div class="cabecalho revelar">
+        <span class="mao">bora criar juntos?</span>
+        <h2 id="titulo-contato">Seu próximo carimbo começa aqui</h2>
+        <p>Me conta sobre a sua marca e o seu produto. Eu respondo rapidinho com uma proposta.</p>
+      </div>
+      <div class="contato-grid">
+        <!--
+          FORMULÁRIO: hoje ele só mostra a confirmação na tela.
+          Para receber as mensagens de verdade no seu e-mail, crie um formulário grátis
+          no Formspree (formspree.io), copie o endereço que ele te der e troque
+          a função enviarFormulario no script, como explicado lá.
+        -->
+        <form class="cartao form revelar" id="form-contato" novalidate>
+          <div id="form-campos">
+            <div class="campo">
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="email">Seu e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" required placeholder="Marca, produto, prazo e o que você imagina"></textarea>
+            </div>
+            <p class="sr-only" id="erro-form" role="alert"></p>
+            <button class="btn btn-cafe" type="submit">Enviar mensagem</button>
+          </div>
+          <div class="confirmacao" id="confirmacao" role="status" tabindex="-1">
+            <span class="mao">Carimbado! ✨</span>
+            <p style="margin:0">Recebi a sua mensagem e respondo em breve. Se for urgente, me chama no WhatsApp.</p>
+          </div>
+        </form>
+
+        <div class="canais revelar">
+          <a class="cartao canal" href="https://wa.me/5511952338727" target="_blank" rel="noopener">
+            <span class="icone" style="background:var(--verde-escuro)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+            </span>
+            <span><strong>WhatsApp</strong><span>(11) 95233-8727</span></span>
+          </a>
+          <a class="cartao canal" href="mailto:bymichellemarques@gmail.com">
+            <span class="icone" style="background:var(--vermelho-escuro)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span><strong>E-mail</strong><span>bymichellemarques@gmail.com</span></span>
+          </a>
+          <a class="cartao canal" href="https://www.instagram.com/mimarques.ugc/" target="_blank" rel="noopener">
+            <span class="icone" style="background:var(--cafe)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </span>
+            <span><strong>Instagram</strong><span>@mimarques.ugc</span></span>
+          </a>
+          <p class="cidade">📍 Jacareí, SP</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 8. RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="container">
+    <span class="nome">Michelle Marques <span class="mao" style="color:var(--vermelho-escuro);font-weight:700">criadora UGC</span></span>
+    <ul class="redes" aria-label="Minhas redes">
+      <li><a href="https://www.instagram.com/mimarques.ugc/" target="_blank" rel="noopener" aria-label="Instagram @mimarques.ugc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>
+      <li><a href="https://wa.me/5511952338727" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a></li>
+      <li><a href="mailto:bymichellemarques@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+    </ul>
+    <small>© <span id="ano">2026</span> Michelle Marques · Jacareí, SP</small>
+  </div>
+</footer>
+
+<!-- ============ CARD DE CAPTURA (aparece sozinho depois de 7 segundos, uma vez por visita) ============ -->
+<div class="fundo-modal" id="fundo-modal">
+  <div class="cartao modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal" aria-describedby="texto-modal">
+    <button class="fechar" type="button" id="fechar-modal" aria-label="Fechar">×</button>
+    <div class="selo-mini" aria-hidden="true">mídia<br>kit</div>
+    <h2 id="titulo-modal">Quer meu mídia kit completo?</h2>
+    <p id="texto-modal">Deixa seu nome e e-mail que eu te envio valores, formatos e cases.</p>
+    <form id="form-kit" novalidate>
+      <div class="campo">
+        <label for="kit-nome">Nome</label>
+        <input id="kit-nome" name="nome" type="text" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="kit-email">E-mail</label>
+        <input id="kit-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <p class="sr-only" id="erro-kit" role="alert"></p>
+      <button class="btn btn-verde" type="submit" style="width:100%">Quero receber</button>
+    </form>
+    <div class="confirmacao" id="confirmacao-kit" role="status" tabindex="-1">
+      <span class="mao">Prontinho! ✨</span>
+      <p style="margin:0">Seu mídia kit vai chegar no seu e-mail em breve.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   DADOS DO PORTFÓLIO: edite aqui sem mexer no HTML
+   ========================================================================== */
+
+/* Números da capa (três). "valor" é o número que anima; "prefixo" e "sufixo" ficam em volta.
+   Coloque valor: null para mostrar o "texto" fixo no lugar (placeholder). */
+const CAPA_NUMEROS = [
+  { valor: 25, prefixo: "+", sufixo: "", rotulo: "vídeos entregues" },
+  { valor: 16, prefixo: "+", sufixo: "", rotulo: "marcas atendidas" },
+  { valor: null, texto: "+00", rotulo: "views somadas" } // TROQUE: coloque o total de views somadas
+];
+
+/* Doze marcas que viram carimbos. "cor" é opcional: cafe, verde ou vermelho. */
+const MARCAS = [
+  { nome: "L'oréal",         cor: "cafe" },
+  { nome: "Theoric",         cor: "verde" },
+  { nome: "Pantene",         cor: "vermelho" },
+  { nome: "Hoomy",           cor: "cafe" },
+  { nome: "Azulim",          cor: "verde" },
+  { nome: "Better Life",     cor: "vermelho" },
+  { nome: "Authentic Nutri", cor: "cafe" },
+  { nome: "Saviora",         cor: "verde" },
+  { nome: "MaxMilhas",       cor: "vermelho" },
+  { nome: "Giorno",          cor: "cafe" },
+  { nome: "Labotrat",        cor: "verde" },
+  { nome: "Marca 12",        cor: "vermelho" } // TROQUE: a 12ª marca
+];
+
+/* Três conteúdos de destaque.
+   ONDE ENTRA O LINK DO VÍDEO: no campo "link".
+   ONDE ENTRA A CAPA: no campo "capa" coloque o nome do arquivo da imagem vertical 9:16
+   (exemplo: "capa-video-1.jpg", na mesma pasta do index.html). Deixe "" para usar o degradê. */
+const DESTAQUES = [
+  {
+    link: "https://www.instagram.com/p/DgbZWchxL_n/",
+    capa: "",
+    numero: "+511",
+    rotulo: "views no reels",            // CONFIRA: troque se o número for outra métrica
+    titulo: "Título do conteúdo 01",      // TROQUE
+    contexto: "Marca e formato do vídeo em uma linha." // TROQUE
+  },
+  {
+    // Atenção: links de "insights" só abrem para a dona da conta. Troque pelo link público do reels.
+    link: "https://www.instagram.com/insights/media/4031097839363826755/",
+    capa: "",
+    numero: "+933",
+    rotulo: "views no reels",
+    titulo: "Título do conteúdo 02",
+    contexto: "Marca e formato do vídeo em uma linha."
+  },
+  {
+    link: "https://www.instagram.com/insights/media/4008730733444210632/",
+    capa: "",
+    numero: "+682",
+    rotulo: "views no reels",
+    titulo: "Título do conteúdo 03",
+    contexto: "Marca e formato do vídeo em uma linha."
+  }
+];
+
+/* Nichos dos filtros (a ordem aqui é a ordem dos botões). */
+const NICHOS = ["Beleza", "Skincare", "Moda", "Comida", "Casa e decoração", "Fitness", "Viagem", "Tecnologia"];
+
+/* Trabalhos da galeria. "nicho" precisa ser igual a um nome da lista NICHOS.
+   "imagem": nome do arquivo 4:5 (deixe "" para usar o degradê). "link" é opcional. */
+const TRABALHOS = [
+  { nicho: "Beleza",           titulo: "Maquiagem do dia a dia",   marca: "Marca 01", imagem: "", link: "" },
+  { nicho: "Beleza",           titulo: "Rotina de cabelo",         marca: "Marca 02", imagem: "", link: "" },
+  { nicho: "Skincare",         titulo: "Rotina da noite",          marca: "Marca 03", imagem: "", link: "" },
+  { nicho: "Skincare",         titulo: "Antes e depois",           marca: "Marca 04", imagem: "", link: "" },
+  { nicho: "Moda",             titulo: "Provador de looks",        marca: "Marca 05", imagem: "", link: "" },
+  { nicho: "Moda",             titulo: "Look para o fim de semana",marca: "Marca 06", imagem: "", link: "" },
+  { nicho: "Comida",           titulo: "Receita rápida",           marca: "Marca 07", imagem: "", link: "" },
+  { nicho: "Comida",           titulo: "Café da manhã em família", marca: "Marca 08", imagem: "", link: "" },
+  { nicho: "Casa e decoração", titulo: "Cantinho renovado",        marca: "Marca 09", imagem: "", link: "" },
+  { nicho: "Casa e decoração", titulo: "Organização da casa",      marca: "Marca 10", imagem: "", link: "" },
+  { nicho: "Fitness",          titulo: "Suplemento na rotina",     marca: "Marca 11", imagem: "", link: "" },
+  { nicho: "Fitness",          titulo: "Treino em casa",           marca: "Marca 12", imagem: "", link: "" },
+  { nicho: "Viagem",           titulo: "Planejando a viagem",      marca: "Marca 01", imagem: "", link: "" },
+  { nicho: "Viagem",           titulo: "Diário de viagem",         marca: "Marca 02", imagem: "", link: "" },
+  { nicho: "Tecnologia",       titulo: "Unboxing de gadget",       marca: "Marca 03", imagem: "", link: "" },
+  { nicho: "Tecnologia",       titulo: "Aplicativo na prática",    marca: "Marca 04", imagem: "", link: "" }
+];
+
+/* Seis serviços. */
+const SERVICOS = [
+  { titulo: "Vídeo UGC",               descricao: "Vídeo vertical natural, com roteiro aprovado, pronto para você postar nas redes da marca." },
+  { titulo: "Corte para anúncio",      descricao: "Versões curtas com gancho forte nos primeiros segundos, pensadas para tráfego pago." },
+  { titulo: "Fotos do produto",        descricao: "Fotos lifestyle com luz natural, mostrando o produto na rotina de verdade." },
+  { titulo: "Unboxing",                descricao: "A primeira impressão real, do pacote à experiência, com aquele encantamento que gera desejo." },
+  { titulo: "Publicação no meu perfil",descricao: "Conteúdo publicado no @mimarques.ugc em parceria com a sua marca." },
+  { titulo: "Pacote mensal",           descricao: "Conteúdos recorrentes todo mês, com planejamento junto e valor especial." }
+];
+
+/* Quatro métricas com contador. valor: null mostra o "texto" fixo (placeholder). */
+const METRICAS = [
+  { valor: 25,   prefixo: "+", sufixo: "", rotulo: "vídeos entregues" },
+  { valor: 16,   prefixo: "+", sufixo: "", rotulo: "marcas atendidas" },
+  { valor: 8,    prefixo: "",  sufixo: "", rotulo: "nichos atendidos" },
+  { valor: null, texto: "+00", rotulo: "views somadas" } // TROQUE: total de views
+];
+
+/* Três resultados de campanha (placeholders para você preencher). */
+const RESULTADOS = [
+  { marca: "Marca 01", numero: "+00%", descricao: "Descreva aqui o resultado da campanha (exemplo: aumento de vendas)." },
+  { marca: "Marca 02", numero: "+00",  descricao: "Descreva aqui o resultado da campanha (exemplo: novos seguidores)." },
+  { marca: "Marca 03", numero: "00x",  descricao: "Descreva aqui o resultado da campanha (exemplo: retorno do anúncio)." }
+];
+
+/* Quatro depoimentos (placeholders). */
+const DEPOIMENTOS = [
+  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 01", empresa: "Marca 01" },
+  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 02", empresa: "Marca 02" },
+  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 03", empresa: "Marca 03" },
+  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 04", empresa: "Marca 04" }
+];
+
+/* ==========================================================================
+   A PARTIR DAQUI É O FUNCIONAMENTO (não precisa mexer)
+   ========================================================================== */
+document.documentElement.classList.add("js");
+const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const CORES = { cafe: "var(--cafe)", verde: "var(--verde-escuro)", vermelho: "var(--vermelho-escuro)" };
+const DEGRADES = [
+  "linear-gradient(160deg,#f1d9c4 0%,#d49b80 50%,#a35a45 100%)",
+  "linear-gradient(160deg,#e3ead9 0%,#a8bf9c 50%,#4f7a54 100%)",
+  "linear-gradient(160deg,#efe2d2 0%,#b89377 50%,#6b4a35 100%)",
+  "linear-gradient(160deg,#f6e3d8 0%,#e0a493 50%,#c5533f 100%)"
+];
+const fmt = (n) => n.toLocaleString("pt-BR");
+const numeroHTML = (m) => m.valor === null || m.valor === undefined
+  ? esc(m.texto || "00")
+  : `<span class="contador" data-alvo="${m.valor}" data-prefixo="${esc(m.prefixo || "")}" data-sufixo="${esc(m.sufixo || "")}">${esc(m.prefixo || "")}${fmt(m.valor)}${esc(m.sufixo || "")}</span>`;
+
+/* Capa: números */
+$("#numeros-capa").innerHTML = CAPA_NUMEROS.map((m) =>
+  `<li><strong>${numeroHTML(m)}</strong><span>${esc(m.rotulo)}</span></li>`).join("");
+
+/* Faixa de carimbos (duas cópias para o deslizar infinito; a segunda é escondida de leitores de tela) */
+const giros = [-8, 5, -3, 9, -6, 3, -10, 6, -4, 8, -7, 4];
+const carimbos = MARCAS.map((m, i) =>
+  `<li class="carimbo" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}">${esc(m.nome)}</li>`).join("");
+$("#trilho-marcas").innerHTML =
+  `<ul class="grupo-carimbos">${carimbos}</ul><ul class="grupo-carimbos" aria-hidden="true">${carimbos}</ul>`;
+
+/* Destaques */
+$("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => `
+  <a class="cartao card-video revelar" href="${esc(d.link)}" target="_blank" rel="noopener"
+     aria-label="Abrir vídeo: ${esc(d.titulo)}, ${esc(d.numero)} ${esc(d.rotulo)} (abre em nova aba)">
+    <div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
+      ${d.capa ? `<img src="${esc(d.capa)}" alt="Capa do vídeo ${esc(d.titulo)}" loading="lazy">` : `<span class="legenda">capa do vídeo 9:16</span>`}
+      <span class="play" aria-hidden="true"></span>
+    </div>
+    <div class="info">
+      <div class="numero">${esc(d.numero)}</div>
+      <div class="rotulo">${esc(d.rotulo)}</div>
+      <h3>${esc(d.titulo)}</h3>
+      <p class="contexto">${esc(d.contexto)}</p>
+      <span class="abrir">assistir no Instagram</span>
+    </div>
+  </a>`).join("");
+
+/* Trabalhos + filtros */
+const filtrosEl = $("#filtros");
+filtrosEl.innerHTML = ["Todos", ...NICHOS].map((n, i) =>
+  `<button type="button" class="filtro" data-nicho="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
+$("#galeria").innerHTML = TRABALHOS.map((t, i) => {
+  const midia = `<div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
+      ${t.imagem ? `<img src="${esc(t.imagem)}" alt="${esc(t.titulo)} para ${esc(t.marca)}" loading="lazy">` : `<span class="legenda">foto 4:5</span>`}
+    </div>`;
+  const corpo = `${midia}<span class="tag">${esc(t.nicho)}</span><h3>${esc(t.titulo)}</h3><p>${esc(t.marca)}</p>`;
+  return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
+}).join("");
+filtrosEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".filtro");
+  if (!btn) return;
+  const nicho = btn.dataset.nicho;
+  filtrosEl.querySelectorAll(".filtro").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+  document.querySelectorAll(".trabalho").forEach((el) => {
+    el.hidden = !(nicho === "Todos" || el.dataset.nicho === nicho);
+  });
+});
+
+/* Serviços */
+$("#servicos-grid").innerHTML = SERVICOS.map((s, i) => `
+  <li class="cartao servico revelar">
+    <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+    <h3>${esc(s.titulo)}</h3>
+    <p>${esc(s.descricao)}</p>
+  </li>`).join("");
+
+/* Métricas, resultados e depoimentos */
+$("#metricas").innerHTML = METRICAS.map((m) =>
+  `<li class="cartao metrica revelar"><strong>${numeroHTML(m)}</strong><span>${esc(m.rotulo)}</span></li>`).join("");
+$("#resultados").innerHTML = RESULTADOS.map((r) => `
+  <li class="cartao resultado revelar">
+    <span class="marca">${esc(r.marca)}</span>
+    <strong>${esc(r.numero)}</strong>
+    <p>${esc(r.descricao)}</p>
+  </li>`).join("");
+$("#depoimentos").innerHTML = DEPOIMENTOS.map((d, i) => `
+  <li><figure class="cartao depoimento revelar">
+    <blockquote>${esc(d.texto)}</blockquote>
+    <figcaption>
+      <span class="avatar" aria-hidden="true" style="background:${["var(--verde-escuro)","var(--vermelho-escuro)","var(--cafe)","var(--verde-escuro)"][i % 4]}">${esc(d.nome.charAt(0))}</span>
+      <span><strong>${esc(d.nome)}</strong><span>${esc(d.empresa)}</span></span>
+    </figcaption>
+  </figure></li>`).join("");
+
+/* Contador animado */
+function animarContador(el) {
+  const alvo = Number(el.dataset.alvo), pre = el.dataset.prefixo, suf = el.dataset.sufixo;
+  if (menosMovimento) { el.textContent = pre + fmt(alvo) + suf; return; }
+  const dur = 1600, inicio = performance.now();
+  (function passo(agora) {
+    const p = Math.min((agora - inicio) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + fmt(Math.round(alvo * e)) + suf;
+    if (p < 1) requestAnimationFrame(passo);
+  })(inicio);
+}
+
+/* Entrada suave ao rolar + contadores quando aparecem na tela */
+const revelaveis = document.querySelectorAll(".revelar");
+const contadores = document.querySelectorAll(".contador");
+if ("IntersectionObserver" in window && !menosMovimento) {
+  contadores.forEach((c) => { c.textContent = c.dataset.prefixo + "0" + c.dataset.sufixo; });
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("visivel");
+      obs.unobserve(en.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  revelaveis.forEach((el) => obs.observe(el));
+  const obsNum = new IntersectionObserver((entradas) => {
+    entradas.forEach((en) => {
+      if (!en.isIntersecting) return;
+      animarContador(en.target);
+      obsNum.unobserve(en.target);
+    });
+  }, { threshold: 0.6 });
+  contadores.forEach((c) => obsNum.observe(c));
+} else {
+  revelaveis.forEach((el) => el.classList.add("visivel"));
+}
+
+/* Menu sanduíche */
+const menuBtn = $(".menu-btn"), menu = $("#menu");
+function fecharMenu() { menu.classList.remove("aberto"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Abrir menu"); }
+menuBtn.addEventListener("click", () => {
+  const abrir = !menu.classList.contains("aberto");
+  menu.classList.toggle("aberto", abrir);
+  menuBtn.setAttribute("aria-expanded", abrir);
+  menuBtn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+});
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) fecharMenu(); });
+
+/* Validação simples dos formulários */
+function validar(form, erroEl) {
+  const invalido = [...form.querySelectorAll("[required]")].find((c) => !c.value.trim() || !c.checkValidity());
+  form.querySelectorAll("[required]").forEach((c) => c.setAttribute("aria-invalid", !c.value.trim() || !c.checkValidity()));
+  if (invalido) {
+    erroEl.textContent = invalido.type === "email" ? "Confira o e-mail digitado." : "Preencha todos os campos.";
+    erroEl.classList.remove("sr-only");
+    erroEl.style.cssText = "color:var(--vermelho-escuro);font-weight:700;margin:0 0 1rem";
+    invalido.focus();
+    return false;
+  }
+  erroEl.textContent = ""; erroEl.classList.add("sr-only");
+  return true;
+}
+
+/* Formulário de contato: mostra confirmação sem recarregar.
+   Para receber de verdade (Formspree), troque o corpo desta função por:
+   fetch("https://formspree.io/f/SEU_CODIGO", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+   e mantenha as linhas que mostram a confirmação. */
+function enviarFormulario(form) { /* por enquanto não envia para lugar nenhum */ }
+$("#form-contato").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (!validar(form, $("#erro-form"))) return;
+  enviarFormulario(form);
+  $("#form-campos").hidden = true;
+  const conf = $("#confirmacao");
+  conf.classList.add("visivel");
+  conf.focus();
+});
+
+/* Card de captura do mídia kit */
+const fundo = $("#fundo-modal");
+let focoAnterior = null;
+function abrirModal() {
+  focoAnterior = document.activeElement;
+  fundo.classList.add("aberto");
+  document.body.style.overflow = "hidden";
+  $("#kit-nome").focus();
+}
+function fecharModal() {
+  fundo.classList.remove("aberto");
+  document.body.style.overflow = "";
+  if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+}
+try {
+  if (!sessionStorage.getItem("mmMidiaKitVisto")) {
+    setTimeout(() => {
+      sessionStorage.setItem("mmMidiaKitVisto", "1");
+      abrirModal();
+    }, 7000);
+  }
+} catch (err) { /* navegador sem sessionStorage: simplesmente não mostra */ }
+$("#fechar-modal").addEventListener("click", fecharModal);
+fundo.addEventListener("click", (e) => { if (e.target === fundo) fecharModal(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (fundo.classList.contains("aberto")) fecharModal();
+    else if (menu.classList.contains("aberto")) { fecharMenu(); menuBtn.focus(); }
+  }
+  /* mantém o foco do teclado dentro do card enquanto ele está aberto */
+  if (e.key === "Tab" && fundo.classList.contains("aberto")) {
+    const foc = [...fundo.querySelectorAll("button, input, [tabindex='-1']")].filter((el) => el.offsetParent !== null && el.tabIndex >= 0);
+    if (!foc.length) return;
+    const primeiro = foc[0], ultimo = foc[foc.length - 1];
+    if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+  }
+});
+$("#form-kit").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (!validar(form, $("#erro-kit"))) return;
+  enviarFormulario(form);
+  form.hidden = true;
+  const conf = $("#confirmacao-kit");
+  conf.classList.add("visivel");
+  conf.focus();
+});
+
+/* Ano automático no rodapé */
+$("#ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
