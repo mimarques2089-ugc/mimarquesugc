@@ -676,24 +676,21 @@ const DESTAQUES = [
     capa: "capas/capa-video-3.jpg",
     numero: "+1 mil",
     rotulo: "views no reels",
-    titulo: "Linha Dose da Saviora",
-    contexto: "Skincare: seis lançamentos apresentados em um reels só."
+    marca: "Saviora"
   },
   {
     link: "https://www.instagram.com/p/DgYA4GeIk46/",
     capa: "capas/capa-video-2.jpg",
     numero: "+1,1 mil",
     rotulo: "views no reels",
-    titulo: "UGC sem sobrecarga",
-    contexto: "Publi para a Creators Academy, falando direto com quem cria."
+    marca: "Creators Academy"
   },
   {
     link: "https://www.instagram.com/p/DgbZWchxL_n/",
     capa: "capas/capa-video-1.jpg",
     numero: "+610",
     rotulo: "views no reels",
-    titulo: "Aromas da casa com a Giorno",
-    contexto: "Casa e decor: os pequenos detalhes que deixam a casa com a minha cara."
+    marca: "Giorno"
   }
 ];
 
@@ -789,16 +786,15 @@ $("#trilho-marcas").innerHTML =
 /* Destaques */
 $("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => `
   <a class="cartao card-video revelar" href="${esc(d.link)}" target="_blank" rel="noopener"
-     aria-label="Abrir vídeo: ${esc(d.titulo)}, ${esc(d.numero)} ${esc(d.rotulo)} (abre em nova aba)">
+     aria-label="Abrir vídeo da ${esc(d.marca)}, ${esc(d.numero)} ${esc(d.rotulo)} (abre em nova aba)">
     <div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
-      ${d.capa ? `<img src="${esc(d.capa)}" alt="Capa do vídeo ${esc(d.titulo)}" loading="lazy">` : `<span class="legenda">capa do vídeo 9:16</span>`}
+      ${d.capa ? `<img src="${esc(d.capa)}" alt="Capa do vídeo para a ${esc(d.marca)}" loading="lazy">` : `<span class="legenda">capa do vídeo 9:16</span>`}
       <span class="play" aria-hidden="true"></span>
     </div>
     <div class="info">
       <div class="numero">${esc(d.numero)}</div>
       <div class="rotulo">${esc(d.rotulo)}</div>
-      <h3>${esc(d.titulo)}</h3>
-      <p class="contexto">${esc(d.contexto)}</p>
+      <h3>${esc(d.marca)}</h3>
       <span class="abrir">assistir no Instagram</span>
     </div>
   </a>`).join("");
