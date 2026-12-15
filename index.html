@@ -123,6 +123,11 @@
   .cabecalho h2{font-size:clamp(2rem,5vw,3rem)}
   .cabecalho p{color:var(--texto-suave);margin-top:.9rem}
   .centro{text-align:center;margin-inline:auto}
+  /* palavra do título em letra à mão, maior e em rosa (como nas capas de reels) */
+  .palavra-mao{
+    font-family:var(--mao);font-weight:700;font-size:1.5em;line-height:.8;letter-spacing:0;
+    color:#d9488a;display:inline-block;transform:rotate(-3deg);margin-left:.08em;
+  }
 
   /* ============ 1. CAPA ============ */
   .capa{padding:0}
@@ -480,8 +485,7 @@
   <section id="destaques" aria-labelledby="titulo-destaques">
     <div class="container">
       <div class="cabecalho revelar">
-        <span class="mao">conteúdos de destaque</span>
-        <h2 id="titulo-destaques">Os vídeos que mais carimbaram resultado</h2>
+        <h2 id="titulo-destaques">Os vídeos que mais <span class="palavra-mao">performaram</span></h2>
         <p>Toque no card para abrir o vídeo no Instagram.</p>
       </div>
       <!-- Os três cards são criados pelo array DESTAQUES no script (link e capa ficam lá) -->
