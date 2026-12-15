@@ -176,6 +176,11 @@
     position:relative;
   }
   .carimbo::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid currentColor;opacity:.35}
+  /* carimbo com logo: a logo fica centralizada dentro do círculo */
+  .carimbo.tem-logo{width:112px;height:112px;padding:22px;background:#fff}
+  .carimbo.tem-logo img{width:100%;height:100%;object-fit:contain}
+  .carimbo.fundo-escuro{background:var(--cafe)}
+  .carimbo.fundo-escuro::after{border-color:#fff}
 
   /* ============ 2. SOBRE ============ */
   .sobre-cartao{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;padding:2.5rem;align-items:center}
@@ -349,6 +354,7 @@
     .selo-gratis{width:96px;height:96px}
     .selo-gratis span{font-size:1.7rem}
     .carimbo{width:84px;height:84px;font-size:.64rem}
+    .carimbo.tem-logo{width:96px;height:96px;padding:18px}
     .cartao.picote::before,.cartao.picote::after{display:none}
     .btn{width:100%}
   }
@@ -626,20 +632,22 @@ const CAPA_NUMEROS = [
   { valor: null, texto: "+00", rotulo: "views somadas" } // TROQUE: coloque o total de views somadas
 ];
 
-/* Doze marcas que viram carimbos. "cor" é opcional: cafe, verde ou vermelho. */
+/* Doze marcas que viram carimbos. "cor" é a cor do tracejado: cafe (azul-marinho) ou vermelho (rosa).
+   "logo": arquivo da logo dentro da pasta logos. Sem logo, o carimbo mostra o nome escrito.
+   "escuro: true" pinta o fundo do carimbo de azul-marinho, para logos brancas aparecerem. */
 const MARCAS = [
-  { nome: "L'oréal",         cor: "cafe" },
-  { nome: "Theoric",         cor: "verde" },
-  { nome: "Pantene",         cor: "vermelho" },
-  { nome: "Hoomy",           cor: "cafe" },
-  { nome: "Azulim",          cor: "verde" },
-  { nome: "Better Life",     cor: "vermelho" },
-  { nome: "Authentic Nutri", cor: "cafe" },
-  { nome: "Saviora",         cor: "verde" },
-  { nome: "MaxMilhas",       cor: "vermelho" },
-  { nome: "Giorno",          cor: "cafe" },
-  { nome: "Labotrat",        cor: "verde" },
-  { nome: "Marca 12",        cor: "vermelho" } // TROQUE: a 12ª marca
+  { nome: "L'Oréal",         cor: "cafe",     logo: "logos/loreal.svg" },
+  { nome: "Theoric",         cor: "vermelho", logo: "logos/theoric.svg" },
+  { nome: "Pantene",         cor: "cafe",     logo: "logos/pantene.svg" },
+  { nome: "Hoomy",           cor: "vermelho", logo: "logos/hoomy.png" },
+  { nome: "Azulim",          cor: "cafe",     logo: "logos/azulim.webp", escuro: true },
+  { nome: "Better Life",     cor: "vermelho", logo: "logos/betterlife.png" },
+  { nome: "Authentic Nutri", cor: "cafe",     logo: "logos/authentic-nutri.png", escuro: true },
+  { nome: "Saviora",         cor: "vermelho", logo: "logos/saviora.avif" },
+  { nome: "MaxMilhas",       cor: "cafe",     logo: "logos/maxmilhas.png" },
+  { nome: "Giorno",          cor: "vermelho", logo: "logos/giorno.png" },
+  { nome: "Labotrat",        cor: "cafe",     logo: "logos/labotrat.png" },
+  { nome: "Marca 12",        cor: "vermelho" } // TROQUE: a 12ª marca (e coloque a logo dela na pasta logos)
 ];
 
 /* Três conteúdos de destaque.
@@ -757,7 +765,9 @@ $("#numeros-capa").innerHTML = CAPA_NUMEROS.map((m) =>
 /* Faixa de carimbos (duas cópias para o deslizar infinito; a segunda é escondida de leitores de tela) */
 const giros = [-8, 5, -3, 9, -6, 3, -10, 6, -4, 8, -7, 4];
 const carimbos = MARCAS.map((m, i) =>
-  `<li class="carimbo" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}">${esc(m.nome)}</li>`).join("");
+  m.logo
+    ? `<li class="carimbo tem-logo${m.escuro ? " fundo-escuro" : ""}" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></li>`
+    : `<li class="carimbo" style="--r:${giros[i % giros.length]}deg;--cor:${CORES[m.cor] || CORES.cafe}">${esc(m.nome)}</li>`).join("");
 $("#trilho-marcas").innerHTML =
   `<ul class="grupo-carimbos">${carimbos}</ul><ul class="grupo-carimbos" aria-hidden="true">${carimbos}</ul>`;
 
