@@ -217,6 +217,7 @@
   .play{
     width:72px;height:72px;border-radius:50%;background:rgba(250,246,243,.94);display:grid;place-items:center;
     border:2px dashed var(--vermelho);transition:transform .25s ease;
+    position:relative;z-index:1;box-shadow:0 6px 18px -6px rgba(22,48,74,.45);
   }
   .play::before{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--vermelho)}
   .card-video:hover .play{transform:scale(1.08)}
@@ -661,38 +662,38 @@ const MARCAS = [
   { nome: "MaxMilhas",       cor: "cafe",     logo: "logos/maxmilhas.png" },
   { nome: "Giorno",          cor: "vermelho", logo: "logos/giorno.png" },
   { nome: "Labotrat",        cor: "cafe",     logo: "logos/labotrat.png" },
-  { nome: "Rejuve",          cor: "vermelho" } // falta a logo: salve na pasta logos e adicione logo: "logos/rejuve.png"
+  { nome: "Rejuv",           cor: "vermelho", logo: "logos/rejuv.png" }
 ];
 
 /* Três conteúdos de destaque.
    ONDE ENTRA O LINK DO VÍDEO: no campo "link".
    ONDE ENTRA A CAPA: no campo "capa" coloque o nome do arquivo da imagem vertical 9:16
-   (exemplo: "capa-video-1.jpg", na mesma pasta do index.html). Deixe "" para usar o degradê. */
+   (exemplo: "capas/capa-video-1.jpg", dentro da pasta capas). Deixe "" para usar o degradê.
+   Os números são as reproduções que o Instagram mostrava em 15/12/2026. */
 const DESTAQUES = [
   {
+    link: "https://www.instagram.com/p/Dg26Ecmxzjb/",
+    capa: "capas/capa-video-3.jpg",
+    numero: "+1 mil",
+    rotulo: "views no reels",
+    titulo: "Linha Dose da Saviora",
+    contexto: "Skincare: seis lançamentos apresentados em um reels só."
+  },
+  {
+    link: "https://www.instagram.com/p/DgYA4GeIk46/",
+    capa: "capas/capa-video-2.jpg",
+    numero: "+1,1 mil",
+    rotulo: "views no reels",
+    titulo: "UGC sem sobrecarga",
+    contexto: "Publi para a Creators Academy, falando direto com quem cria."
+  },
+  {
     link: "https://www.instagram.com/p/DgbZWchxL_n/",
-    capa: "",
-    numero: "+511",
-    rotulo: "views no reels",            // CONFIRA: troque se o número for outra métrica
-    titulo: "Título do conteúdo 01",      // TROQUE
-    contexto: "Marca e formato do vídeo em uma linha." // TROQUE
-  },
-  {
-    // Atenção: links de "insights" só abrem para a dona da conta. Troque pelo link público do reels.
-    link: "https://www.instagram.com/insights/media/4031097839363826755/",
-    capa: "",
-    numero: "+933",
+    capa: "capas/capa-video-1.jpg",
+    numero: "+610",
     rotulo: "views no reels",
-    titulo: "Título do conteúdo 02",
-    contexto: "Marca e formato do vídeo em uma linha."
-  },
-  {
-    link: "https://www.instagram.com/insights/media/4008730733444210632/",
-    capa: "",
-    numero: "+682",
-    rotulo: "views no reels",
-    titulo: "Título do conteúdo 03",
-    contexto: "Marca e formato do vídeo em uma linha."
+    titulo: "Aromas da casa com a Giorno",
+    contexto: "Casa e decor: os pequenos detalhes que deixam a casa com a minha cara."
   }
 ];
 
