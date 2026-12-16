@@ -127,6 +127,7 @@
   /* a palavra à mão desce para a linha de baixo, começando mais para dentro e inclinada,
      continuando a frase (como "meu processo criativo") */
   .cabecalho:has(.titulo-assinado){max-width:none;margin-bottom:2.5rem}
+  .cabecalho:has(.titulo-assinado) p{margin-top:1.4rem;max-width:62ch}
   .palavra-mao{
     font-family:var(--mao);font-weight:700;font-size:1.75em;line-height:1;letter-spacing:0;
     color:#d9488a;display:block;width:fit-content;margin:-.12em 0 0 2.4em;
@@ -515,7 +516,7 @@
     <div class="container">
       <div class="cabecalho revelar">
         <span class="mao">como eu te ajudo</span>
-        <h2 id="titulo-servicos">Escolha o seu combo</h2>
+        <h2 id="titulo-servicos" class="titulo-assinado">Escolha o seu <span class="palavra-mao">combo</span></h2>
         <p>Do roteiro à entrega, cada formato pensado para a sua marca vender com verdade.</p>
       </div>
       <ul class="servicos-grid" id="servicos-grid"></ul>
