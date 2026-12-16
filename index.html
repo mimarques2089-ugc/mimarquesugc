@@ -730,24 +730,26 @@ const DESTAQUES = [
 const NICHOS = ["Beleza", "Skincare", "Moda", "Comida", "Casa e decoração", "Fitness", "Viagem", "Tecnologia"];
 
 /* Trabalhos da galeria. "nicho" precisa ser igual a um nome da lista NICHOS.
+   O nicho só serve para o filtro (não aparece no card). No card aparecem só o "formato"
+   (ex.: Unboxing, Tutorial, Review; deixe "" para não mostrar) e a "marca".
    "imagem": nome do arquivo 4:5 (deixe "" para usar o degradê). "link" é opcional. */
 const TRABALHOS = [
-  { nicho: "Beleza",           titulo: "Maquiagem do dia a dia",   marca: "Marca 01", imagem: "", link: "" },
-  { nicho: "Beleza",           titulo: "Rotina de cabelo",         marca: "Marca 02", imagem: "fotos/oleo-cabelo.jpg", link: "" },
-  { nicho: "Skincare",         titulo: "Rotina da noite",          marca: "Marca 03", imagem: "", link: "" },
-  { nicho: "Skincare",         titulo: "Antes e depois",           marca: "Marca 04", imagem: "", link: "" },
-  { nicho: "Moda",             titulo: "Provador de looks",        marca: "Marca 05", imagem: "fotos/look-rosa.jpg", link: "" },
-  { nicho: "Moda",             titulo: "Look para o fim de semana",marca: "Marca 06", imagem: "fotos/look-jeans.jpg", link: "" },
-  { nicho: "Comida",           titulo: "Receita rápida",           marca: "Marca 07", imagem: "", link: "" },
-  { nicho: "Comida",           titulo: "Café da manhã em família", marca: "Marca 08", imagem: "", link: "" },
-  { nicho: "Casa e decoração", titulo: "Cantinho renovado",        marca: "Marca 09", imagem: "fotos/sofa.jpg", link: "" },
-  { nicho: "Casa e decoração", titulo: "Organização da casa",      marca: "Marca 10", imagem: "", link: "" },
-  { nicho: "Fitness",          titulo: "Suplemento na rotina",     marca: "Marca 11", imagem: "fotos/suplemento-dense.jpg", link: "" },
-  { nicho: "Fitness",          titulo: "Treino em casa",           marca: "Marca 12", imagem: "", link: "" },
-  { nicho: "Viagem",           titulo: "Planejando a viagem",      marca: "Marca 01", imagem: "", link: "" },
-  { nicho: "Viagem",           titulo: "Diário de viagem",         marca: "Marca 02", imagem: "", link: "" },
-  { nicho: "Tecnologia",       titulo: "Unboxing de gadget",       marca: "Marca 03", imagem: "", link: "" },
-  { nicho: "Tecnologia",       titulo: "Aplicativo na prática",    marca: "Marca 04", imagem: "", link: "" }
+  { nicho: "Beleza",           formato: "", marca: "Marca 01", imagem: "", link: "" },
+  { nicho: "Beleza",           formato: "", marca: "Marca 02", imagem: "fotos/oleo-cabelo.jpg", link: "" },
+  { nicho: "Skincare",         formato: "", marca: "Marca 03", imagem: "", link: "" },
+  { nicho: "Skincare",         formato: "", marca: "Marca 04", imagem: "", link: "" },
+  { nicho: "Moda",             formato: "", marca: "Marca 05", imagem: "fotos/look-rosa.jpg", link: "" },
+  { nicho: "Moda",             formato: "", marca: "Marca 06", imagem: "fotos/look-jeans.jpg", link: "" },
+  { nicho: "Comida",           formato: "", marca: "Marca 07", imagem: "", link: "" },
+  { nicho: "Comida",           formato: "", marca: "Marca 08", imagem: "", link: "" },
+  { nicho: "Casa e decoração", formato: "", marca: "Marca 09", imagem: "fotos/sofa.jpg", link: "" },
+  { nicho: "Casa e decoração", formato: "", marca: "Marca 10", imagem: "", link: "" },
+  { nicho: "Fitness",          formato: "", marca: "Marca 11", imagem: "fotos/suplemento-dense.jpg", link: "" },
+  { nicho: "Fitness",          formato: "", marca: "Marca 12", imagem: "", link: "" },
+  { nicho: "Viagem",           formato: "", marca: "Marca 01", imagem: "", link: "" },
+  { nicho: "Viagem",           formato: "", marca: "Marca 02", imagem: "", link: "" },
+  { nicho: "Tecnologia",       formato: "", marca: "Marca 03", imagem: "", link: "" },
+  { nicho: "Tecnologia",       formato: "", marca: "Marca 04", imagem: "", link: "" }
 ];
 
 /* Seis serviços. */
@@ -845,9 +847,9 @@ filtrosEl.innerHTML = ["Todos", ...NICHOS].map((n, i) =>
   `<button type="button" class="filtro" data-nicho="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
 $("#galeria").innerHTML = TRABALHOS.map((t, i) => {
   const midia = `<div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
-      ${t.imagem ? `<img src="${esc(t.imagem)}" alt="${esc(t.titulo)} para ${esc(t.marca)}" loading="lazy">` : `<span class="legenda">foto 4:5</span>`}
+      ${t.imagem ? `<img src="${esc(t.imagem)}" alt="Conteúdo para ${esc(t.marca)}" loading="lazy">` : `<span class="legenda">foto 4:5</span>`}
     </div>`;
-  const corpo = `${midia}<span class="tag">${esc(t.nicho)}</span><h3>${esc(t.titulo)}</h3><p>${esc(t.marca)}</p>`;
+  const corpo = `${midia}${t.formato ? `<span class="tag">${esc(t.formato)}</span>` : ""}<h3>${esc(t.marca)}</h3>`;
   return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
 }).join("");
 filtrosEl.addEventListener("click", (e) => {
