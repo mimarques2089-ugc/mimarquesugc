@@ -167,6 +167,15 @@
     font-size:.78rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;border:1px dashed var(--cafe);
   }
   .midia img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  /* vídeo do YouTube que toca dentro do card */
+  .botao-play{
+    position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;padding:0;margin:0;
+    background:none;cursor:pointer;display:grid;place-items:center;border-radius:inherit;
+  }
+  .botao-play:hover .play{transform:scale(1.08)}
+  .botao-play:focus-visible{outline:3px solid var(--verde);outline-offset:-3px}
+  .midia iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .trabalho .midia.tocando{aspect-ratio:9/16}
 
   .foto-wrap{position:relative;padding:14px;margin:0}
   .foto-wrap .midia{aspect-ratio:4/5}
@@ -706,12 +715,15 @@ const MARCAS = [
 ];
 
 /* Três conteúdos de destaque.
-   ONDE ENTRA O LINK DO VÍDEO: no campo "link".
+   VÍDEO DO YOUTUBE: cole o link no campo "youtube" (pode ser link de Short, youtu.be ou watch).
+   Com ele preenchido, o vídeo toca ali mesmo no card, sem abrir outra página.
+   Enquanto "youtube" estiver vazio, o card abre o "link" do Instagram.
    ONDE ENTRA A CAPA: no campo "capa" coloque o nome do arquivo da imagem vertical 9:16
    (exemplo: "capas/capa-video-1.jpg", dentro da pasta capas). Deixe "" para usar o degradê.
    Os números são as reproduções que o Instagram mostrava em 15/12/2026. */
 const DESTAQUES = [
   {
+    youtube: "",
     link: "https://www.instagram.com/p/Dg26Ecmxzjb/",
     capa: "capas/capa-video-3.jpg",
     numero: "+1 mil",
@@ -719,6 +731,7 @@ const DESTAQUES = [
     marca: "Saviora"
   },
   {
+    youtube: "",
     link: "https://www.instagram.com/p/DgYA4GeIk46/",
     capa: "capas/capa-video-2.jpg",
     numero: "+1,1 mil",
@@ -726,6 +739,7 @@ const DESTAQUES = [
     marca: "Creators Academy"
   },
   {
+    youtube: "",
     link: "https://www.instagram.com/p/DgbZWchxL_n/",
     capa: "capas/capa-video-1.jpg",
     numero: "+610",
@@ -740,24 +754,26 @@ const NICHOS = ["Beleza", "Skincare", "Moda", "Comida", "Casa e decoração", "F
 /* Trabalhos da galeria. "nicho" precisa ser igual a um nome da lista NICHOS.
    O nicho só serve para o filtro (não aparece no card). No card aparecem só o "formato"
    (ex.: Unboxing, Tutorial, Review; deixe "" para não mostrar) e a "marca".
-   "imagem": nome do arquivo 4:5 (deixe "" para usar o degradê). "link" é opcional. */
+   "imagem": nome do arquivo 4:5 (deixe "" para usar o degradê).
+   "youtube": link do vídeo no YouTube; com ele, o play aparece e o vídeo toca no próprio card.
+   "link" é opcional (abre outra página quando não houver vídeo do YouTube). */
 const TRABALHOS = [
-  { nicho: "Beleza",           formato: "", marca: "Marca 01", imagem: "", link: "" },
-  { nicho: "Beleza",           formato: "", marca: "Marca 02", imagem: "fotos/oleo-cabelo.jpg", link: "" },
-  { nicho: "Skincare",         formato: "", marca: "Marca 03", imagem: "", link: "" },
-  { nicho: "Skincare",         formato: "", marca: "Marca 04", imagem: "", link: "" },
-  { nicho: "Moda",             formato: "", marca: "Marca 05", imagem: "fotos/look-rosa.jpg", link: "" },
-  { nicho: "Moda",             formato: "", marca: "Marca 06", imagem: "fotos/look-jeans.jpg", link: "" },
-  { nicho: "Comida",           formato: "", marca: "Marca 07", imagem: "", link: "" },
-  { nicho: "Comida",           formato: "", marca: "Marca 08", imagem: "", link: "" },
-  { nicho: "Casa e decoração", formato: "", marca: "Marca 09", imagem: "fotos/sofa.jpg", link: "" },
-  { nicho: "Casa e decoração", formato: "", marca: "Marca 10", imagem: "", link: "" },
-  { nicho: "Fitness",          formato: "", marca: "Marca 11", imagem: "fotos/suplemento-dense.jpg", link: "" },
-  { nicho: "Fitness",          formato: "", marca: "Marca 12", imagem: "", link: "" },
-  { nicho: "Viagem",           formato: "", marca: "Marca 01", imagem: "", link: "" },
-  { nicho: "Viagem",           formato: "", marca: "Marca 02", imagem: "", link: "" },
-  { nicho: "Tecnologia",       formato: "", marca: "Marca 03", imagem: "", link: "" },
-  { nicho: "Tecnologia",       formato: "", marca: "Marca 04", imagem: "", link: "" }
+  { nicho: "Beleza",           formato: "", marca: "Marca 01", imagem: "", youtube: "", link: "" },
+  { nicho: "Beleza",           formato: "", marca: "Marca 02", imagem: "fotos/oleo-cabelo.jpg", youtube: "", link: "" },
+  { nicho: "Skincare",         formato: "", marca: "Marca 03", imagem: "", youtube: "", link: "" },
+  { nicho: "Skincare",         formato: "", marca: "Marca 04", imagem: "", youtube: "", link: "" },
+  { nicho: "Moda",             formato: "", marca: "Marca 05", imagem: "fotos/look-rosa.jpg", youtube: "", link: "" },
+  { nicho: "Moda",             formato: "", marca: "Marca 06", imagem: "fotos/look-jeans.jpg", youtube: "", link: "" },
+  { nicho: "Comida",           formato: "", marca: "Marca 07", imagem: "", youtube: "", link: "" },
+  { nicho: "Comida",           formato: "", marca: "Marca 08", imagem: "", youtube: "", link: "" },
+  { nicho: "Casa e decoração", formato: "", marca: "Marca 09", imagem: "fotos/sofa.jpg", youtube: "", link: "" },
+  { nicho: "Casa e decoração", formato: "", marca: "Marca 10", imagem: "", youtube: "", link: "" },
+  { nicho: "Fitness",          formato: "", marca: "Marca 11", imagem: "fotos/suplemento-dense.jpg", youtube: "", link: "" },
+  { nicho: "Fitness",          formato: "", marca: "Marca 12", imagem: "", youtube: "", link: "" },
+  { nicho: "Viagem",           formato: "", marca: "Marca 01", imagem: "", youtube: "", link: "" },
+  { nicho: "Viagem",           formato: "", marca: "Marca 02", imagem: "", youtube: "", link: "" },
+  { nicho: "Tecnologia",       formato: "", marca: "Marca 03", imagem: "", youtube: "", link: "" },
+  { nicho: "Tecnologia",       formato: "", marca: "Marca 04", imagem: "", youtube: "", link: "" }
 ];
 
 /* Seis serviços. */
@@ -833,39 +849,76 @@ const carimbos = MARCAS.map((m, i) =>
 $("#trilho-marcas").innerHTML =
   `<ul class="grupo-carimbos">${carimbos}</ul><ul class="grupo-carimbos" aria-hidden="true">${carimbos}</ul>`;
 
-/* Destaques */
-$("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => `
-  <a class="cartao card-video revelar" href="${esc(d.link)}" target="_blank" rel="noopener"
-     aria-label="Abrir vídeo da ${esc(d.marca)}, ${esc(d.numero)} ${esc(d.rotulo)} (abre em nova aba)">
-    <div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
-      ${d.capa ? `<img src="${esc(d.capa)}" alt="Capa do vídeo para a ${esc(d.marca)}" loading="lazy">` : `<span class="legenda">capa do vídeo 9:16</span>`}
-      <span class="play" aria-hidden="true"></span>
-    </div>
+/* Vídeos do YouTube: pega o código do vídeo de qualquer formato de link
+   (youtube.com/shorts/..., youtu.be/..., youtube.com/watch?v=...). */
+const idYoutube = (url) => {
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#]*&)?v=))([\w-]{11})/);
+  return m ? m[1] : "";
+};
+/* Botão de play que cobre a imagem; ao tocar, o vídeo entra no lugar da capa. */
+const botaoPlay = (id, marca) =>
+  `<button type="button" class="botao-play" data-yt="${esc(id)}" aria-label="Assistir ao vídeo da ${esc(marca)} aqui na página"><span class="play" aria-hidden="true"></span></button>`;
+const pararVideo = (box) => {
+  if (box.dataset.capa === undefined) return;
+  box.innerHTML = box.dataset.capa;
+  delete box.dataset.capa;
+  box.classList.remove("tocando");
+};
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".botao-play");
+  if (!btn) return;
+  e.preventDefault();
+  const box = btn.closest(".midia");
+  document.querySelectorAll(".midia.tocando").forEach(pararVideo);
+  box.dataset.capa = box.innerHTML;
+  box.classList.add("tocando");
+  box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&playsinline=1&rel=0"
+    title="${esc(btn.getAttribute("aria-label"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  box.querySelector("iframe").focus();
+});
+
+/* Destaques: com "youtube" preenchido o vídeo toca no card; sem ele, o card abre o Instagram. */
+$("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => {
+  const yt = idYoutube(d.youtube);
+  const capa = d.capa ? `<img src="${esc(d.capa)}" alt="Capa do vídeo para a ${esc(d.marca)}" loading="lazy">` : `<span class="legenda">capa do vídeo 9:16</span>`;
+  const info = `
     <div class="info">
       <div class="numero">${esc(d.numero)}</div>
       <div class="rotulo">${esc(d.rotulo)}</div>
       <h3>${esc(d.marca)}</h3>
-      <span class="abrir">assistir no Instagram</span>
-    </div>
-  </a>`).join("");
+      <span class="abrir">${yt ? "toque para assistir" : "assistir no Instagram"}</span>
+    </div>`;
+  if (yt) return `
+  <article class="cartao card-video revelar">
+    <div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">${capa}${botaoPlay(yt, d.marca)}</div>${info}
+  </article>`;
+  return `
+  <a class="cartao card-video revelar" href="${esc(d.link)}" target="_blank" rel="noopener"
+     aria-label="Abrir vídeo da ${esc(d.marca)}, ${esc(d.numero)} ${esc(d.rotulo)} (abre em nova aba)">
+    <div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">${capa}<span class="play" aria-hidden="true"></span></div>${info}
+  </a>`;
+}).join("");
 
 /* Trabalhos + filtros */
 const filtrosEl = $("#filtros");
 filtrosEl.innerHTML = ["Todos", ...NICHOS].map((n, i) =>
   `<button type="button" class="filtro" data-nicho="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
 /* Card da galeria. Se a marca estiver na lista MARCAS com logo, aparece o selo redondo
-   com a logo no canto da imagem e o nome não é escrito; senão, o nome aparece embaixo. */
+   com a logo no canto da imagem e o nome não é escrito; senão, o nome aparece embaixo.
+   Com "youtube" preenchido aparece o play e o vídeo toca no próprio card. */
 const cardTrabalho = (t, i) => {
   const m = MARCAS.find((x) => x.nome.toLowerCase() === String(t.marca).toLowerCase());
+  const yt = idYoutube(t.youtube);
   const selo = m && m.logo
     ? `<span class="selo-marca${m.branca ? " logo-branca" : ""}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></span>`
     : "";
   const midia = `<div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
-      ${t.imagem ? `<img src="${esc(t.imagem)}" alt="Conteúdo para ${esc(t.marca)}" loading="lazy">` : `<span class="legenda">foto 4:5</span>`}
-      ${selo}
+      ${t.imagem ? `<img src="${esc(t.imagem)}" alt="Conteúdo para ${esc(t.marca)}" loading="lazy">` : (yt ? "" : `<span class="legenda">foto 4:5</span>`)}
+      ${selo}${yt ? botaoPlay(yt, t.marca) : ""}
     </div>`;
   const corpo = `${midia}${t.formato ? `<span class="tag">${esc(t.formato)}</span>` : ""}${selo ? "" : `<h3>${esc(t.marca)}</h3>`}`;
-  return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
+  const abre = t.link && !yt;
+  return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${abre ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
 };
 $("#galeria").innerHTML = TRABALHOS.map(cardTrabalho).join("");
 filtrosEl.addEventListener("click", (e) => {
