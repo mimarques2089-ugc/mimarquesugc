@@ -269,9 +269,28 @@
 
   /* ============ 6. NÚMEROS E DEPOIMENTOS ============ */
   .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;list-style:none;padding:0;margin:0 0 3.5rem}
-  .metrica{padding:1.6rem 1rem;text-align:center}
-  .metrica strong{display:block;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:900;color:var(--cafe);line-height:1;letter-spacing:-.03em}
-  .metrica span{display:block;margin-top:.5rem;color:var(--texto-suave);font-weight:600;font-size:.95rem}
+  /* cards de números: ícone, número bem grande com o "+" e o "mil" em rosa, legenda embaixo.
+     O card de destaque (views) fica azul-marinho para puxar o olhar. */
+  .metrica{padding:1.7rem 1.6rem 1.6rem;text-align:left;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+  .metrica:hover{transform:translateY(-4px)}
+  .metrica-icone{
+    display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+    background:rgba(242,117,168,.16);color:var(--verde-escuro);margin-bottom:1.3rem;
+  }
+  .metrica-icone svg{width:24px;height:24px}
+  .metrica-num{display:block;font-size:clamp(2.8rem,5.4vw,4.4rem);font-weight:900;color:var(--cafe);line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+  .metrica-num .extra{color:var(--verde);font-size:.72em;vertical-align:.18em;margin-right:.04em}
+  .metrica-num .extra.mil{font-size:.42em;letter-spacing:0;vertical-align:0;margin-left:.1em}
+  .metrica-rotulo{display:block;margin-top:.7rem;color:var(--texto-suave);font-weight:600;font-size:1rem;line-height:1.3}
+  .metrica.destaque{background:var(--cafe);border-color:transparent}
+  .metrica.destaque .metrica-num{color:#fff}
+  .metrica.destaque .metrica-rotulo{color:rgba(255,255,255,.78)}
+  .metrica.destaque .metrica-icone{background:rgba(242,117,168,.22);color:var(--verde)}
+  /* bolinha decorativa no canto do card de destaque */
+  .metrica.destaque::after{
+    content:"";position:absolute;right:-38px;bottom:-38px;width:130px;height:130px;border-radius:50%;
+    border:2px dashed rgba(242,117,168,.45);
+  }
   .subtitulo{font-family:var(--mao);font-size:2rem;color:var(--vermelho-escuro);margin:0 0 1.2rem;font-weight:700}
   .resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;list-style:none;padding:0;margin:0 0 3.5rem}
   .resultado{padding:1.6rem}
@@ -349,7 +368,11 @@
   /* ============ RESPONSIVO ============ */
   @media (max-width:1000px){
     .galeria{grid-template-columns:repeat(3,1fr)}
-    .metricas{grid-template-columns:repeat(2,1fr)}
+    .metricas{grid-template-columns:repeat(2,1fr);gap:.8rem}
+    .metrica{padding:1.3rem 1.1rem}
+    .metrica-num{font-size:2.5rem}
+    .metrica-icone{width:40px;height:40px;margin-bottom:1rem}
+    .metrica-rotulo{font-size:.92rem}
   }
   @media (max-width:860px){
     section{padding:4.2rem 0}
@@ -528,7 +551,7 @@
     <div class="container">
       <div class="cabecalho revelar">
         <span class="mao">números e depoimentos</span>
-        <h2 id="titulo-numeros">O que já ficou carimbado</h2>
+        <h2 id="titulo-numeros" class="titulo-assinado">Números que <span class="palavra-mao">falam por mim</span></h2>
       </div>
       <ul class="metricas" id="metricas"></ul>
 
@@ -739,11 +762,19 @@ const SERVICOS = [
 
 /* Quatro métricas com contador. valor: null mostra o "texto" fixo (placeholder). */
 const METRICAS = [
-  { valor: 25,   prefixo: "+", sufixo: "", rotulo: "vídeos entregues" },
-  { valor: 16,   prefixo: "+", sufixo: "", rotulo: "marcas atendidas" },
-  { valor: 8,    prefixo: "",  sufixo: "", rotulo: "nichos atendidos" },
-  { valor: 200,  prefixo: "+", sufixo: " mil", rotulo: "views somadas" } // soma dos reels do @mimarques.ugc em dez/2026
+  { valor: 25,   prefixo: "+", sufixo: "", rotulo: "vídeos entregues", icone: "video" },
+  { valor: 16,   prefixo: "+", sufixo: "", rotulo: "marcas atendidas", icone: "coracao" },
+  { valor: 8,    prefixo: "",  sufixo: "", rotulo: "nichos atendidos", icone: "grade" },
+  { valor: 200,  prefixo: "+", sufixo: " mil", rotulo: "views somadas", icone: "olho", destaque: true } // soma dos reels do @mimarques.ugc em dez/2026
 ];
+
+/* Ícones de linha dos cards de números */
+const ICONES = {
+  video:   '<rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3"/>',
+  coracao: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  grade:   '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  olho:    '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
 
 /* Três resultados de campanha (placeholders para você preencher). */
 const RESULTADOS = [
@@ -839,7 +870,11 @@ $("#servicos-grid").innerHTML = SERVICOS.map((s, i) => `
 
 /* Métricas, resultados e depoimentos */
 $("#metricas").innerHTML = METRICAS.map((m) =>
-  `<li class="cartao metrica revelar"><strong>${numeroHTML(m)}</strong><span>${esc(m.rotulo)}</span></li>`).join("");
+  `<li class="cartao metrica revelar${m.destaque ? " destaque" : ""}">
+    <span class="metrica-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONES[m.icone] || ""}</svg></span>
+    <strong class="metrica-num">${m.prefixo ? `<span class="extra">${esc(m.prefixo)}</span>` : ""}<span class="contador" data-alvo="${m.valor}" data-prefixo="" data-sufixo="">${fmt(m.valor)}</span>${m.sufixo ? `<span class="extra mil">${esc(m.sufixo.trim())}</span>` : ""}</strong>
+    <span class="metrica-rotulo">${esc(m.rotulo)}</span>
+  </li>`).join("");
 $("#resultados").innerHTML = RESULTADOS.map((r) => `
   <li class="cartao resultado revelar">
     <span class="marca">${esc(r.marca)}</span>
