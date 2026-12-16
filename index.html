@@ -124,14 +124,14 @@
   .cabecalho p{color:var(--texto-suave);margin-top:.9rem}
   .centro{text-align:center;margin-inline:auto}
   /* palavra do título em letra à mão, maior e em rosa (como nas capas de reels) */
-  /* a palavra continua a frase do lado, bem maior, inclinada e descendo um pouco abaixo da linha */
-  .titulo-assinado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.12em}
-  .cabecalho:has(.titulo-assinado){max-width:none;margin-bottom:4rem}
+  /* a palavra à mão desce para a linha de baixo, começando mais para dentro e inclinada,
+     continuando a frase (como "meu processo criativo") */
+  .cabecalho:has(.titulo-assinado){max-width:none;margin-bottom:2.5rem}
   .palavra-mao{
-    font-family:var(--mao);font-weight:700;font-size:1.75em;line-height:.7;letter-spacing:0;
-    color:#d9488a;display:inline-block;transform:translateY(.42em) rotate(-6deg);transform-origin:left center;margin-left:-.05em;
+    font-family:var(--mao);font-weight:700;font-size:1.75em;line-height:1;letter-spacing:0;
+    color:#d9488a;display:block;width:fit-content;margin:-.12em 0 0 2.4em;
+    transform:rotate(-5deg);transform-origin:left center;
   }
-  .cabecalho:has(.titulo-assinado) p{margin-top:2.4rem}
 
   /* ============ 1. CAPA ============ */
   .capa{padding:0}
@@ -362,9 +362,8 @@
     .capa-foto .selo-gratis{top:calc(68px + 1rem);right:1rem;bottom:auto}
     .capa-texto{margin-top:-6.5rem}
     .capa h1{font-size:clamp(3.2rem,16.5vw,7rem)}
-    /* no celular a palavra à mão desce para a linha de baixo, encostada à direita */
-    .palavra-mao{font-size:1.75em;margin-left:auto;margin-top:-.1em;transform:translateY(.12em) rotate(-6deg);transform-origin:right center}
-    .cabecalho:has(.titulo-assinado) p{margin-top:2.6rem}
+    /* no celular a palavra à mão fica um pouco menor e menos recuada, para caber */
+    .palavra-mao{font-size:1.6em;margin-left:1.2em}
     .sobre-cartao{grid-template-columns:1fr;padding:1.6rem;gap:2rem}
     .sobre-cartao .midia{max-width:360px;width:100%;margin-inline:auto}
     .destaques-grid{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
@@ -504,8 +503,7 @@
     <div class="container">
       <div class="cabecalho revelar">
         <span class="mao">trabalhos por nicho</span>
-        <h2 id="titulo-trabalhos">Um pouco de tudo que eu amo criar</h2>
-        <p>Escolha um nicho para ver só os trabalhos dele.</p>
+        <h2 id="titulo-trabalhos" class="titulo-assinado">Um pouco de tudo que <span class="palavra-mao">eu amo criar</span></h2>
       </div>
       <div class="filtros revelar" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
       <ul class="galeria" id="galeria" aria-live="polite"></ul>
