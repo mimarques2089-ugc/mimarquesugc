@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ece1db">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* ============ PALETA E BASE (identidade: nude #ece1db, azul-marinho #214669, rosa #f275a8) ============
      Os nomes das variáveis vieram do modelo antigo: creme = nude, cafe = azul-marinho, verde e vermelho = rosa. */
@@ -123,27 +123,35 @@
   .cabecalho h2{font-size:clamp(2rem,5vw,3rem)}
   .cabecalho p{color:var(--texto-suave);margin-top:.9rem}
   .centro{text-align:center;margin-inline:auto}
-  /* palavra do título em letra à mão, maior e em rosa (como nas capas de reels) */
-  /* a palavra à mão desce para a linha de baixo, começando mais para dentro e inclinada,
-     continuando a frase (como "meu processo criativo") */
+  /* palavra do título em rosa, numa letra serifada inclinada e elegante,
+     continuando a frase na mesma linha (ex.: "Os vídeos que mais performaram") */
   .cabecalho:has(.titulo-assinado){max-width:none;margin-bottom:2.5rem}
   .cabecalho:has(.titulo-assinado) p{margin-top:1.4rem;max-width:62ch}
   .palavra-mao{
-    font-family:var(--mao);font-weight:700;font-size:1.75em;line-height:1;letter-spacing:0;
-    color:#d9488a;display:block;width:fit-content;margin:-.12em 0 0 2.4em;
-    transform:rotate(-5deg);transform-origin:left center;
+    font-family:"Instrument Serif", Georgia, serif;font-style:italic;font-weight:400;
+    font-size:1.12em;line-height:1;letter-spacing:-.01em;color:#d9488a;
   }
 
   /* ============ 1. CAPA ============ */
   .capa{padding:0}
   /* primeira dobra: foto inteira à direita, nome bem grande por cima, à esquerda */
   .capa-palco{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:calc(68px + 2rem) 0 3rem;overflow:hidden}
-  .capa-foto{position:absolute;top:0;right:0;bottom:0;width:62%;margin:0;z-index:0}
+  .capa-foto{position:absolute;top:0;right:0;bottom:0;width:72%;margin:0;z-index:0}
   .capa-foto img{
     width:100%;height:100%;object-fit:cover;display:block;
-    /* esfuma a borda esquerda da foto no fundo nude, sem moldura */
-    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 32%);
-    mask-image:linear-gradient(to right,transparent 0,#000 32%);
+    /* esfuma a borda esquerda da foto no fundo, sem moldura */
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 12%,#000 30%);
+    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 12%,#000 30%);
+  }
+  /* névoa branca bem suave, como nuvem, por cima da foto onde o nome passa */
+  .capa-foto::after{
+    content:"";position:absolute;inset:0;pointer-events:none;filter:blur(10px);
+    background:
+      radial-gradient(ellipse 42% 30% at 10% 58%, rgba(255,255,255,.72), transparent 70%),
+      radial-gradient(ellipse 34% 24% at 30% 78%, rgba(255,255,255,.55), transparent 72%),
+      radial-gradient(ellipse 30% 18% at 62% 96%, rgba(255,255,255,.5), transparent 72%),
+      radial-gradient(ellipse 26% 20% at 92% 92%, rgba(255,255,255,.4), transparent 72%),
+      linear-gradient(to top, rgba(250,246,243,.85), rgba(250,246,243,0) 20%);
   }
   .capa-foto .selo-gratis{top:auto;right:6%;bottom:9%}
   .capa-texto{position:relative;z-index:1}
@@ -400,11 +408,14 @@
       -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
       mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
     }
+    .capa-foto::after{
+      background:
+        radial-gradient(ellipse 55% 16% at 20% 80%, rgba(255,255,255,.6), transparent 72%),
+        radial-gradient(ellipse 45% 14% at 80% 88%, rgba(255,255,255,.5), transparent 72%);
+    }
     .capa-foto .selo-gratis{top:calc(68px + 1rem);right:1rem;bottom:auto}
     .capa-texto{margin-top:-6.5rem}
     .capa h1{font-size:clamp(3.2rem,16.5vw,7rem)}
-    /* no celular a palavra à mão fica um pouco menor e menos recuada, para caber */
-    .palavra-mao{font-size:1.6em;margin-left:1.2em}
     .sobre-cartao{grid-template-columns:1fr;padding:1.6rem;gap:2rem}
     .sobre-cartao .midia{max-width:360px;width:100%;margin-inline:auto}
     .destaques-grid{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
