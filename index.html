@@ -136,10 +136,11 @@
   .capa{padding:0}
   /* primeira dobra: foto inteira à direita, nome bem grande por cima, à esquerda */
   .capa-palco{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:calc(68px + 2rem) 0 3rem;overflow:hidden}
-  /* a foto aparece inteira (sem cortes): a altura é a da tela e a largura segue o formato da foto */
-  .capa-foto{position:absolute;top:68px;right:0;bottom:0;width:auto;aspect-ratio:933/1400;max-width:62%;margin:0;z-index:0}
+  /* a foto ocupa a altura da tela; só a parede de cima fica de fora (o corpo aparece inteiro).
+     Para cortar mais ou menos parede, mude o 1160 (menor corta mais; 1400 mostra a foto toda) */
+  .capa-foto{position:absolute;top:68px;right:0;bottom:0;width:auto;aspect-ratio:933/1160;max-width:66%;margin:0;z-index:0}
   .capa-foto img{
-    width:100%;height:100%;object-fit:contain;object-position:right bottom;display:block;
+    width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;
     /* esfuma só a beirada esquerda e o pé da foto, bem de leve, sem moldura */
     -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 10%);
     mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 10%);
@@ -403,7 +404,7 @@
     section{padding:4.2rem 0}
     /* no celular a foto fica em cima, inteira, e o nome sobe por cima do fim dela */
     .capa-palco{display:block;min-height:0;padding:0 0 2.5rem}
-    .capa-foto{position:relative;top:auto;width:100%;max-width:none;height:auto}
+    .capa-foto{position:relative;top:auto;width:100%;max-width:none;height:auto;aspect-ratio:933/1400}
     .capa-foto img{
       -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
       mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
