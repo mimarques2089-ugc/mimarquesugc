@@ -136,15 +136,19 @@
   .capa{padding:0}
   /* primeira dobra: foto inteira à direita, nome bem grande por cima, à esquerda */
   .capa-palco{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:calc(68px + 2rem) 0 3rem;overflow:hidden}
-  /* a foto ocupa a altura da tela; só a parede de cima fica de fora (o corpo aparece inteiro).
-     Para cortar mais ou menos parede, mude o 1160 (menor corta mais; 1400 mostra a foto toda) */
-  .capa-foto{position:absolute;top:68px;right:0;bottom:0;width:auto;aspect-ratio:933/1160;max-width:66%;margin:0;z-index:0}
-  .capa-foto img{
-    width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;
+  /* enquadramento da foto como no print: da mão na cabeça até a mão no joelho.
+     A foto original tem 933 x 1400; o recorte mostrado começa em x 62 e y 268 e tem 840 x 932.
+     O recorte ocupa a altura da tela, então a foto fica grande. */
+  .capa-foto{
+    position:absolute;top:68px;right:0;bottom:0;width:auto;aspect-ratio:840/932;max-width:70%;margin:0;z-index:0;overflow:hidden;
     /* esfuma só a beirada esquerda e o pé da foto, bem de leve, sem moldura */
-    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 10%);
-    mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 10%);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 12%);
+    mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 12%);
     -webkit-mask-composite:source-in;mask-composite:intersect;
+  }
+  .capa-foto img{
+    position:absolute;display:block;max-width:none;
+    width:111.07%;height:150.21%;left:-7.38%;top:-28.76%;
   }
   /* névoa branca bem suave, como nuvem, por cima da foto onde o nome passa */
   .capa-foto::after{
@@ -405,10 +409,12 @@
     /* no celular a foto fica em cima, inteira, e o nome sobe por cima do fim dela */
     .capa-palco{display:block;min-height:0;padding:0 0 2.5rem}
     .capa-foto{position:relative;top:auto;width:100%;max-width:none;height:auto;aspect-ratio:933/1400}
-    .capa-foto img{
+    .capa-foto{
       -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
       mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
     }
+    /* no celular a foto aparece inteira */
+    .capa-foto img{position:static;width:100%;height:100%;object-fit:cover}
     .capa-foto::after{
       background:
         radial-gradient(ellipse 55% 16% at 20% 80%, rgba(255,255,255,.6), transparent 72%),
