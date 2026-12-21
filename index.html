@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f2ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* ============ PALETA E BASE (identidade clean: off-white, nude, preto café e um toque de rosa queimado) ============
      Os nomes das variáveis vieram do modelo antigo: creme = fundo off-white, cafe = preto café (botões e textos),
@@ -697,6 +697,19 @@
     .logo .mini-selo{width:26px;height:26px;font-size:.9rem}
     .idioma{padding:.45rem .2rem;letter-spacing:.1em}
   }
+
+  /* ============ AJUSTES 4 (dez/2026): mais impacto, menos linhas finas ============ */
+  .capa h1{font-weight:600;letter-spacing:.015em;line-height:.88;font-size:clamp(3.4rem,10.4vw,9.4rem);color:var(--texto)}
+  .capa h1 span{font-size:.86em}
+  .cabecalho h2{font-weight:600;letter-spacing:-.005em}
+  .menu-lista a{font-weight:500}
+  .numeros-capa strong,.card-video .numero,.metrica-num,.resultado strong{font-weight:600}
+  .logo{font-weight:600}
+  h2,h3{font-weight:600}
+  .sobre-texto .destaque,.rodape .nome{font-weight:600}
+  .depoimento blockquote{font-weight:500}
+  .capa .lead,.capa p.lead{color:var(--texto)}
+  @media (max-width:860px){.capa h1{font-size:clamp(3rem,15.5vw,6.4rem)}}
 </style>
 </head>
 <body>
