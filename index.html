@@ -1121,11 +1121,11 @@ const NICHOS = ["Beleza", "Moda", "Casa e decoração", "Wellness", "Tech", "Lif
 const TRABALHOS = [
   { nicho: "Beleza",           formato: "", marca: "Theoric",     imagem: "capas/trabalho-theoric-shampoo.jpg", youtube: "https://youtube.com/shorts/7Hflsy1b4dY", link: "" },
   { nicho: "Beleza",           formato: "", marca: "Kiko Milano", imagem: "capas/trabalho-kiko-gloss.jpg",      youtube: "https://youtube.com/shorts/c6DcMTcnrwc", link: "" },
-  { nicho: "Moda",             formato: "", marca: "Marca 05", imagem: "fotos/look-rosa.jpg", youtube: "", link: "" },
-  { nicho: "Moda",             formato: "", marca: "Marca 06", imagem: "fotos/look-jeans.jpg", youtube: "", link: "" },
+  { nicho: "Moda",             formato: "", marca: "", imagem: "fotos/look-rosa.jpg", youtube: "", link: "" },
+  { nicho: "Moda",             formato: "", marca: "", imagem: "fotos/look-jeans.jpg", youtube: "", link: "" },
   { nicho: "Casa e decoração", formato: "", marca: "Giorno",   imagem: "capas/trabalho-giorno-vela.jpg", youtube: "https://youtube.com/shorts/fZfEdsvM0IU", link: "" },
   { nicho: "Casa e decoração", formato: "", marca: "Essência Crochê", imagem: "capas/trabalho-croche.jpg", youtube: "https://youtube.com/shorts/i6Hu78uKB5c", link: "" },
-  { nicho: "Casa e decoração", formato: "", marca: "Marca 09", imagem: "fotos/sofa.jpg", youtube: "", link: "" },
+  { nicho: "Casa e decoração", formato: "", marca: "", imagem: "fotos/sofa.jpg", youtube: "", link: "" },
   { nicho: "Wellness",         formato: "", marca: "Rejuv", imagem: "fotos/suplemento-dense.jpg", youtube: "", link: "" },
   { nicho: "Wellness",         formato: "", marca: "Soul Nutrition", imagem: "capas/trabalho-sow-suplemento.jpg", youtube: "https://youtube.com/shorts/Vjz1TWktPxE", link: "" },
   { nicho: "Wellness",         formato: "", marca: "Soul Nutrition", imagem: "capas/trabalho-suplementacao.jpg", youtube: "https://youtube.com/shorts/cTUa1OhaEOw", link: "" },
@@ -1285,10 +1285,10 @@ const cardTrabalho = (t, i) => {
     ? `<span class="selo-marca${m.branca ? " logo-branca" : ""}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></span>`
     : "";
   const midia = `<div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
-      ${t.imagem ? `<img src="${esc(t.imagem)}" alt="Conteúdo para ${esc(t.marca)}" data-frase="alt:conteudo" data-m="${esc(t.marca)}" loading="lazy">` : (yt ? "" : `<span class="legenda" data-i18n>foto 4:5</span>`)}
+      ${t.imagem ? (t.marca ? `<img src="${esc(t.imagem)}" alt="Conteúdo para ${esc(t.marca)}" data-frase="alt:conteudo" data-m="${esc(t.marca)}" loading="lazy">` : `<img src="${esc(t.imagem)}" alt="" loading="lazy">`) : (yt ? "" : `<span class="legenda" data-i18n>foto 4:5</span>`)}
       ${selo}${yt ? botaoPlay(yt, t.marca) : ""}
     </div>`;
-  const corpo = `${midia}${t.formato ? `<span class="tag">${esc(t.formato)}</span>` : ""}${selo ? "" : `<h3 data-i18n>${esc(t.marca)}</h3>`}`;
+  const corpo = `${midia}${t.formato ? `<span class="tag">${esc(t.formato)}</span>` : ""}${selo || !t.marca ? "" : `<h3 data-i18n>${esc(t.marca)}</h3>`}`;
   const abre = t.link && !yt;
   return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${abre ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
 };
