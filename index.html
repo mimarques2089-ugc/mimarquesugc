@@ -783,6 +783,7 @@
   .avatar.com-foto img[src*="bosque"]{padding:2px}
   .depoimento figcaption strong{font-family:var(--serifa);font-size:1.15rem;font-weight:600;color:var(--texto)}
   .depoimento figcaption span span{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+  .bloco-fotos{margin-top:3.5rem}
 </style>
 </head>
 <body>
@@ -912,6 +913,9 @@
       </div>
       <div class="filtros revelar" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho" data-i18n-attr="aria-label"></div>
       <ul class="galeria" id="galeria" aria-live="polite"></ul>
+
+      <p class="subtitulo revelar bloco-fotos" data-i18n>fotos</p>
+      <ul class="galeria galeria-fotos" id="galeria-fotos"></ul>
     </div>
   </section>
 
@@ -1121,14 +1125,10 @@ const NICHOS = ["Beleza", "Moda", "Casa e decoração", "Wellness", "Tech", "Lif
 const TRABALHOS = [
   { nicho: "Beleza",           formato: "", marca: "Theoric",     imagem: "capas/trabalho-theoric-shampoo.jpg", youtube: "https://youtube.com/shorts/7Hflsy1b4dY", link: "" },
   { nicho: "Beleza",           formato: "", marca: "Kiko Milano", imagem: "capas/trabalho-kiko-gloss.jpg",      youtube: "https://youtube.com/shorts/c6DcMTcnrwc", link: "" },
-  { nicho: "Moda",             formato: "", marca: "", imagem: "fotos/look-rosa.jpg", youtube: "", link: "" },
-  { nicho: "Moda",             formato: "", marca: "", imagem: "fotos/look-jeans.jpg", youtube: "", link: "" },
   { nicho: "Casa e decoração", formato: "", marca: "Giorno",   imagem: "capas/trabalho-giorno-vela.jpg", youtube: "https://youtube.com/shorts/fZfEdsvM0IU", link: "" },
   { nicho: "Casa e decoração", formato: "", marca: "Essência Crochê", imagem: "capas/trabalho-croche.jpg", youtube: "https://youtube.com/shorts/i6Hu78uKB5c", link: "" },
-  { nicho: "Casa e decoração", formato: "", marca: "", imagem: "fotos/sofa.jpg", youtube: "", link: "" },
-  { nicho: "Wellness",         formato: "", marca: "Rejuv", imagem: "fotos/suplemento-dense.jpg", youtube: "", link: "" },
-  { nicho: "Wellness",         formato: "", marca: "Soul Nutrition", imagem: "capas/trabalho-sow-suplemento.jpg", youtube: "https://youtube.com/shorts/Vjz1TWktPxE", link: "" },
-  { nicho: "Wellness",         formato: "", marca: "Soul Nutrition", imagem: "capas/trabalho-suplementacao.jpg", youtube: "https://youtube.com/shorts/cTUa1OhaEOw", link: "" },
+  { nicho: "Wellness",         formato: "", marca: "SOW", imagem: "capas/trabalho-sow-suplemento.jpg", youtube: "https://youtube.com/shorts/Vjz1TWktPxE", link: "" },
+  { nicho: "Wellness",         formato: "", marca: "SOW", imagem: "capas/trabalho-suplementacao.jpg", youtube: "https://youtube.com/shorts/cTUa1OhaEOw", link: "" },
   { nicho: "Tech",             formato: "", marca: "MaxMilhas", imagem: "capas/trabalho-maxmilhas.jpg", youtube: "https://youtube.com/shorts/E4eGbOqU7lo", link: "" },
   { nicho: "Tech",             formato: "", marca: "Dona Hora", imagem: "capas/trabalho-dona-hora.jpg", youtube: "https://youtube.com/shorts/vuJnAadwUM4", link: "" },
   { nicho: "Tech",             formato: "", marca: "Creator Ads", imagem: "capas/trabalho-creator-ads.jpg", youtube: "https://youtube.com/shorts/fz2iS1y3ke0", link: "" },
@@ -1136,6 +1136,14 @@ const TRABALHOS = [
   { nicho: "Tech",             formato: "", marca: "Café Evolutto", imagem: "capas/trabalho-cafe-evolutto.jpg", youtube: "https://youtube.com/shorts/2UdWYSzWszw", link: "" },
   { nicho: "Lifestyle",        formato: "", marca: "Outfit of the day", imagem: "capas/trabalho-outfit.jpg", youtube: "https://youtube.com/shorts/vj3kmnD1-SI", link: "" },
   { nicho: "Lifestyle",        formato: "", marca: "Magia de Natal", imagem: "capas/trabalho-natal.jpg", youtube: "https://youtube.com/shorts/PxFRXFTEI2c", link: "" }
+];
+
+/* Fotos (ficam num bloco separado, abaixo dos vídeos). "marca" é opcional. */
+const FOTOS = [
+  { imagem: "fotos/look-rosa.jpg",         marca: "" },
+  { imagem: "fotos/look-jeans.jpg",        marca: "" },
+  { imagem: "fotos/sofa.jpg",              marca: "" },
+  { imagem: "fotos/suplemento-dense.jpg",  marca: "Rejuv" }
 ];
 
 /* Seis serviços. */
@@ -1273,7 +1281,7 @@ $("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => {
 
 /* Trabalhos + filtros */
 const filtrosEl = $("#filtros");
-filtrosEl.innerHTML = ["Todos", ...NICHOS].map((n, i) =>
+filtrosEl.innerHTML = ["Todos", ...NICHOS.filter((n) => TRABALHOS.some((t) => t.nicho === n))].map((n, i) =>
   `<button type="button" class="filtro" data-nicho="${esc(n)}" aria-pressed="${i === 0}" data-i18n>${esc(n)}</button>`).join("");
 /* Card da galeria. Se a marca estiver na lista MARCAS com logo, aparece o selo redondo
    com a logo no canto da imagem e o nome não é escrito; senão, o nome aparece embaixo.
@@ -1293,6 +1301,11 @@ const cardTrabalho = (t, i) => {
   return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${abre ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
 };
 $("#galeria").innerHTML = TRABALHOS.map(cardTrabalho).join("");
+$("#galeria-fotos").innerHTML = FOTOS.map((f, i) => {
+  const m = MARCAS.find((x) => x.nome.toLowerCase() === String(f.marca).toLowerCase());
+  const selo = m && m.logo ? `<span class="selo-marca${m.branca ? " logo-branca" : ""}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></span>` : "";
+  return `<li class="cartao trabalho foto"><div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}"><img src="${esc(f.imagem)}" alt="" loading="lazy">${selo}</div></li>`;
+}).join("");
 filtrosEl.addEventListener("click", (e) => {
   const btn = e.target.closest(".filtro");
   if (!btn) return;
@@ -1567,6 +1580,7 @@ const I18N = {
     'Números que <span class="palavra-mao">falam por mim</span>': 'Numbers that <span class="palavra-mao">speak for me</span>',
     "resultados de campanha": "campaign results",
     "o que as marcas dizem": "what brands say",
+    "fotos": "photos",
     "Desde o primeiro contato, demonstrou uma postura extremamente profissional, atenta a cada detalhe e sempre muito alinhada à proposta do projeto. Sua dedicação e sensibilidade para compreender exatamente a mensagem que queríamos transmitir fizeram toda a diferença no resultado final. Foi um trabalho leve, organizado e conduzido com muito cuidado. O resultado não poderia ter sido melhor: o conteúdo foi um verdadeiro sucesso. Recomendo com total confiança.": "From the very first contact, she was extremely professional, attentive to every detail and always aligned with the project’s vision. Her dedication and sensitivity in understanding exactly the message we wanted to convey made all the difference in the final result. It was a light, organized and carefully led collaboration. The result couldn’t have been better: the content was a true success. I recommend her with complete confidence.",
     "Amei o vídeo, ficou super orgânico! O conteúdo trouxe um olhar interessante e relevante sobre o resultado do projeto da LYV, além de gerar um engajamento muito positivo no nosso perfil. Obrigada e até a próxima campanha!": "Loved the video, it felt so organic! The content brought an interesting, relevant perspective on the result of the LYV project, and it drove really positive engagement on our profile. Thank you, see you on the next campaign!",
     "Super profissional! Pontual, proativa. Já trabalhei diversas vezes com ela. Só elogios!": "Super professional! Punctual and proactive. I’ve worked with her many times. Nothing but praise!",
@@ -1690,6 +1704,7 @@ const I18N = {
     'Números que <span class="palavra-mao">falam por mim</span>': 'Números que <span class="palavra-mao">hablan por mí</span>',
     "resultados de campanha": "resultados de campaña",
     "o que as marcas dizem": "lo que dicen las marcas",
+    "fotos": "fotos",
     "Desde o primeiro contato, demonstrou uma postura extremamente profissional, atenta a cada detalhe e sempre muito alinhada à proposta do projeto. Sua dedicação e sensibilidade para compreender exatamente a mensagem que queríamos transmitir fizeram toda a diferença no resultado final. Foi um trabalho leve, organizado e conduzido com muito cuidado. O resultado não poderia ter sido melhor: o conteúdo foi um verdadeiro sucesso. Recomendo com total confiança.": "Desde el primer contacto, mostró una actitud sumamente profesional, atenta a cada detalle y siempre muy alineada con la propuesta del proyecto. Su dedicación y sensibilidad para entender exactamente el mensaje que queríamos transmitir marcaron toda la diferencia en el resultado final. Fue un trabajo ligero, organizado y llevado con mucho cuidado. El resultado no podría haber sido mejor: el contenido fue un verdadero éxito. La recomiendo con total confianza.",
     "Amei o vídeo, ficou super orgânico! O conteúdo trouxe um olhar interessante e relevante sobre o resultado do projeto da LYV, além de gerar um engajamento muito positivo no nosso perfil. Obrigada e até a próxima campanha!": "¡Me encantó el video, quedó súper orgánico! El contenido aportó una mirada interesante y relevante sobre el resultado del proyecto de LYV, además de generar una interacción muy positiva en nuestro perfil. ¡Gracias y hasta la próxima campaña!",
     "Super profissional! Pontual, proativa. Já trabalhei diversas vezes com ela. Só elogios!": "¡Súper profesional! Puntual y proactiva. He trabajado con ella muchas veces. ¡Solo elogios!",
