@@ -710,6 +710,24 @@
   .depoimento blockquote{font-weight:500}
   .capa .lead,.capa p.lead{color:var(--texto)}
   @media (max-width:860px){.capa h1{font-size:clamp(3rem,15.5vw,6.4rem)}}
+
+  /* ============ AJUSTES 5: combo em destaque e faixa de marcas escura ============ */
+  .servico{position:relative;overflow:hidden}
+  .servico.destaque{background:var(--cafe);border-color:transparent}
+  .servico.destaque h3{color:#fff}
+  .servico.destaque p{color:rgba(255,255,255,.75)}
+  .servico.destaque .num{border-color:rgba(201,154,148,.55);color:var(--verde);background:rgba(201,154,148,.12)}
+  .servico.destaque::after{content:"";position:absolute;right:-38px;bottom:-38px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(201,154,148,.4)}
+  .selo-servico{position:absolute;top:1.9rem;right:1.6rem;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);border:1px solid rgba(201,154,148,.5);border-radius:99px;padding:.35rem .75rem}
+
+  .faixa-marcas{background:var(--cafe);border:0;padding:2.1rem 0 2.3rem}
+  .faixa-titulo{color:var(--verde)}
+  .carimbo,.carimbo.tem-logo{background:transparent;border:0;width:150px;height:74px;padding:6px 18px;border-radius:0}
+  .carimbo.tem-logo img,.carimbo.logo-branca img{filter:brightness(0) invert(1);opacity:.88}
+  .grupo-carimbos,.trilho{gap:2.2rem}
+  .grupo-carimbos li+li{position:relative}
+  .grupo-carimbos li+li::before{content:"";position:absolute;left:-1.1rem;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--verde);opacity:.7}
+  @media (max-width:560px){.carimbo,.carimbo.tem-logo{width:120px;height:60px;padding:4px 12px}.grupo-carimbos li+li::before{display:none}}
 </style>
 </head>
 <body>
@@ -1074,7 +1092,7 @@ const SERVICOS = [
   { titulo: "Fotos do produto",        descricao: "Fotos lifestyle com luz natural, mostrando o produto na rotina de verdade." },
   { titulo: "Unboxing",                descricao: "A primeira impressão real, do pacote à experiência, com aquele encantamento que gera desejo." },
   { titulo: "Publicação no meu perfil",descricao: "Conteúdo publicado no @mimarques.ugc em parceria com a sua marca." },
-  { titulo: "Pacote mensal",           descricao: "Conteúdos recorrentes todo mês, com planejamento junto e valor especial." }
+  { titulo: "Pacote mensal",           descricao: "Conteúdos recorrentes todo mês, com planejamento junto e valor especial.", destaque: true, selo: "o mais completo" }
 ];
 
 /* Quatro métricas com contador. valor: null mostra o "texto" fixo (placeholder). */
@@ -1224,8 +1242,8 @@ filtrosEl.addEventListener("click", (e) => {
 
 /* Serviços */
 $("#servicos-grid").innerHTML = SERVICOS.map((s, i) => `
-  <li class="cartao servico revelar">
-    <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+  <li class="cartao servico revelar${s.destaque ? " destaque" : ""}">
+    <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>${s.selo ? `<span class="selo-servico" data-i18n>${esc(s.selo)}</span>` : ""}
     <h3 data-i18n>${esc(s.titulo)}</h3>
     <p data-i18n>${esc(s.descricao)}</p>
   </li>`).join("");
@@ -1471,6 +1489,7 @@ const I18N = {
     "Publicação no meu perfil": "Post on my profile",
     "Conteúdo publicado no @mimarques.ugc em parceria com a sua marca.": "Content published on @mimarques.ugc in partnership with your brand.",
     "Pacote mensal": "Monthly package",
+    "o mais completo": "the full experience",
     "Conteúdos recorrentes todo mês, com planejamento junto e valor especial.": "Recurring content every month, planned together, at a special rate.",
     "números e depoimentos": "numbers & testimonials",
     'Números que <span class="palavra-mao">falam por mim</span>': 'Numbers that <span class="palavra-mao">speak for me</span>',
@@ -1580,6 +1599,7 @@ const I18N = {
     "Publicação no meu perfil": "Publicación en mi perfil",
     "Conteúdo publicado no @mimarques.ugc em parceria com a sua marca.": "Contenido publicado en @mimarques.ugc en colaboración con tu marca.",
     "Pacote mensal": "Paquete mensual",
+    "o mais completo": "el más completo",
     "Conteúdos recorrentes todo mês, com planejamento junto e valor especial.": "Contenidos recurrentes cada mes, con planificación conjunta y precio especial.",
     "números e depoimentos": "números y testimonios",
     'Números que <span class="palavra-mao">falam por mim</span>': 'Números que <span class="palavra-mao">hablan por mí</span>',
