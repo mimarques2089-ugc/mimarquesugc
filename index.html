@@ -766,6 +766,23 @@
     .menu-btn{width:38px;height:38px}
   }
   @media (max-width:350px){.logo .mini-selo{display:none}}
+
+  /* ============ AJUSTES 7: depoimentos reais em mosaico, com logo/foto ============ */
+  .depoimentos{display:block;columns:3 300px;column-gap:1.4rem}
+  .depoimentos > li{break-inside:avoid;margin:0 0 1.4rem}
+  .depoimento{padding:1.9rem 1.8rem 1.6rem}
+  .depoimento blockquote{font-size:1.28rem;line-height:1.42}
+  .depoimento.longo blockquote{font-size:1.18rem;line-height:1.5}
+  .depoimento .estrelas{display:block;color:var(--rose);letter-spacing:.2em;font-size:.95rem;margin-bottom:.6rem}
+  .avatar.com-foto{background:#fff;border:1px solid rgba(42,36,33,.12);overflow:hidden;padding:0}
+  .avatar.com-foto img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .avatar.com-foto.logo-branca{background:var(--cafe);border-color:transparent}
+  .avatar.com-foto.logo-branca img{object-fit:contain;padding:9px;border-radius:0}
+  .avatar.com-foto.com-logo img{object-fit:contain;padding:8px;border-radius:0}
+  .avatar.com-foto img[src*="parfum"]{object-fit:cover}
+  .avatar.com-foto img[src*="bosque"]{padding:2px}
+  .depoimento figcaption strong{font-family:var(--serifa);font-size:1.15rem;font-weight:600;color:var(--texto)}
+  .depoimento figcaption span span{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
 </style>
 </head>
 <body>
@@ -1155,10 +1172,20 @@ const RESULTADOS = [
 
 /* Quatro depoimentos (placeholders). */
 const DEPOIMENTOS = [
-  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 01", empresa: "Marca 01" },
-  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 02", empresa: "Marca 02" },
-  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 03", empresa: "Marca 03" },
-  { texto: "Espaço para o depoimento da marca. Cole aqui a fala real do cliente sobre o seu trabalho.", nome: "Cliente 04", empresa: "Marca 04" }
+  { texto: "Desde o primeiro contato, demonstrou uma postura extremamente profissional, atenta a cada detalhe e sempre muito alinhada à proposta do projeto. Sua dedicação e sensibilidade para compreender exatamente a mensagem que queríamos transmitir fizeram toda a diferença no resultado final. Foi um trabalho leve, organizado e conduzido com muito cuidado. O resultado não poderia ter sido melhor: o conteúdo foi um verdadeiro sucesso. Recomendo com total confiança.",
+    nome: "Dra. Larissa Cavalieri", empresa: "", foto: "logos/larissa-cavalieri.jpg" },
+  { texto: "Amei o vídeo, ficou super orgânico! O conteúdo trouxe um olhar interessante e relevante sobre o resultado do projeto da LYV, além de gerar um engajamento muito positivo no nosso perfil. Obrigada e até a próxima campanha!",
+    nome: "LYV Club", empresa: "Arquitetura, decoração e casa", foto: "logos/lyv.jpg" },
+  { texto: "Super profissional! Pontual, proativa. Já trabalhei diversas vezes com ela. Só elogios!",
+    nome: "Beto Floresta", empresa: "Produtor de vídeo" },
+  { texto: "Que vídeo satisfatório, ficou incrível!",
+    nome: "Azulim", empresa: "", foto: "logos/azulim-azul.png", logo: true },
+  { texto: "Nós AMAMOS o seu vídeo! Podemos te mandar collab?",
+    nome: "Parfum Brasil", empresa: "", foto: "logos/parfum-brasil.png" },
+  { texto: "Adorei a edição, cuidado com as cores da marca, fez a conexão que precisávamos.",
+    nome: "Dona Hora", empresa: "", foto: "logos/dona-hora.png", logo: true, estrelas: 5 },
+  { texto: "Adoramos o trabalho, o resultado ficou muito bom!",
+    nome: "Bosque Floricultura", empresa: "", foto: "logos/bosque-floricultura.png", logo: true, estrelas: 5 }
 ];
 
 /* ==========================================================================
@@ -1297,11 +1324,14 @@ if ($("#resultados")) $("#resultados").innerHTML = RESULTADOS.map((r) => `
     <p data-i18n>${esc(r.descricao)}</p>
   </li>`).join("");
 $("#depoimentos").innerHTML = DEPOIMENTOS.map((d, i) => `
-  <li><figure class="cartao depoimento revelar">
+  <li><figure class="cartao depoimento revelar${d.texto.length > 220 ? " longo" : ""}">
+    ${d.estrelas ? `<span class="estrelas" role="img" aria-label="${d.estrelas}/5">${"★".repeat(d.estrelas)}</span>` : ""}
     <blockquote data-i18n>${esc(d.texto)}</blockquote>
     <figcaption>
-      <span class="avatar" aria-hidden="true" style="background:${["var(--verde-escuro)","var(--vermelho-escuro)","var(--cafe)","var(--verde-escuro)"][i % 4]}">${esc(d.nome.charAt(0))}</span>
-      <span><strong data-i18n>${esc(d.nome)}</strong><span data-i18n>${esc(d.empresa)}</span></span>
+      ${d.foto
+        ? `<span class="avatar com-foto${d.logo ? " com-logo" : ""}" aria-hidden="true"><img src="${esc(d.foto)}" alt="" loading="lazy"></span>`
+        : `<span class="avatar" aria-hidden="true" style="background:${["var(--rose)","var(--taupe)","var(--cafe)"][i % 3]}">${esc(d.nome.charAt(0))}</span>`}
+      <span><strong>${esc(d.nome)}</strong>${d.empresa ? `<span data-i18n>${esc(d.empresa)}</span>` : ""}</span>
     </figcaption>
   </figure></li>`).join("");
 
@@ -1534,6 +1564,16 @@ const I18N = {
     'Números que <span class="palavra-mao">falam por mim</span>': 'Numbers that <span class="palavra-mao">speak for me</span>',
     "resultados de campanha": "campaign results",
     "o que as marcas dizem": "what brands say",
+    "Desde o primeiro contato, demonstrou uma postura extremamente profissional, atenta a cada detalhe e sempre muito alinhada à proposta do projeto. Sua dedicação e sensibilidade para compreender exatamente a mensagem que queríamos transmitir fizeram toda a diferença no resultado final. Foi um trabalho leve, organizado e conduzido com muito cuidado. O resultado não poderia ter sido melhor: o conteúdo foi um verdadeiro sucesso. Recomendo com total confiança.": "From the very first contact, she was extremely professional, attentive to every detail and always aligned with the project’s vision. Her dedication and sensitivity in understanding exactly the message we wanted to convey made all the difference in the final result. It was a light, organized and carefully led collaboration. The result couldn’t have been better: the content was a true success. I recommend her with complete confidence.",
+    "Amei o vídeo, ficou super orgânico! O conteúdo trouxe um olhar interessante e relevante sobre o resultado do projeto da LYV, além de gerar um engajamento muito positivo no nosso perfil. Obrigada e até a próxima campanha!": "Loved the video, it felt so organic! The content brought an interesting, relevant perspective on the result of the LYV project, and it drove really positive engagement on our profile. Thank you, see you on the next campaign!",
+    "Super profissional! Pontual, proativa. Já trabalhei diversas vezes com ela. Só elogios!": "Super professional! Punctual and proactive. I’ve worked with her many times. Nothing but praise!",
+    "Que vídeo satisfatório, ficou incrível!": "Such a satisfying video, it turned out amazing!",
+    "Nós AMAMOS o seu vídeo! Podemos te mandar collab?": "We LOVED your video! Can we send you a collab?",
+    "Adoramos o trabalho, o resultado ficou muito bom!": "We loved the work, the result turned out great!",
+    "Adorei a edição, cuidado com as cores da marca, fez a conexão que precisávamos.": "Loved the editing and the care with the brand colors. It made exactly the connection we needed.",
+    "Ameiii! Ficou o máximo!": "Loved it! It turned out amazing!",
+    "Arquitetura, decoração e casa": "Architecture, decor & home",
+    "Produtor de vídeo": "Video producer",
     "Descreva aqui o resultado da campanha (exemplo: aumento de vendas).": "Describe the campaign result here (e.g. sales increase).",
     "Descreva aqui o resultado da campanha (exemplo: novos seguidores).": "Describe the campaign result here (e.g. new followers).",
     "Descreva aqui o resultado da campanha (exemplo: retorno do anúncio).": "Describe the campaign result here (e.g. return on ad spend).",
@@ -1645,6 +1685,16 @@ const I18N = {
     'Números que <span class="palavra-mao">falam por mim</span>': 'Números que <span class="palavra-mao">hablan por mí</span>',
     "resultados de campanha": "resultados de campaña",
     "o que as marcas dizem": "lo que dicen las marcas",
+    "Desde o primeiro contato, demonstrou uma postura extremamente profissional, atenta a cada detalhe e sempre muito alinhada à proposta do projeto. Sua dedicação e sensibilidade para compreender exatamente a mensagem que queríamos transmitir fizeram toda a diferença no resultado final. Foi um trabalho leve, organizado e conduzido com muito cuidado. O resultado não poderia ter sido melhor: o conteúdo foi um verdadeiro sucesso. Recomendo com total confiança.": "Desde el primer contacto, mostró una actitud sumamente profesional, atenta a cada detalle y siempre muy alineada con la propuesta del proyecto. Su dedicación y sensibilidad para entender exactamente el mensaje que queríamos transmitir marcaron toda la diferencia en el resultado final. Fue un trabajo ligero, organizado y llevado con mucho cuidado. El resultado no podría haber sido mejor: el contenido fue un verdadero éxito. La recomiendo con total confianza.",
+    "Amei o vídeo, ficou super orgânico! O conteúdo trouxe um olhar interessante e relevante sobre o resultado do projeto da LYV, além de gerar um engajamento muito positivo no nosso perfil. Obrigada e até a próxima campanha!": "¡Me encantó el video, quedó súper orgánico! El contenido aportó una mirada interesante y relevante sobre el resultado del proyecto de LYV, además de generar una interacción muy positiva en nuestro perfil. ¡Gracias y hasta la próxima campaña!",
+    "Super profissional! Pontual, proativa. Já trabalhei diversas vezes com ela. Só elogios!": "¡Súper profesional! Puntual y proactiva. He trabajado con ella muchas veces. ¡Solo elogios!",
+    "Que vídeo satisfatório, ficou incrível!": "¡Qué video tan satisfactorio, quedó increíble!",
+    "Nós AMAMOS o seu vídeo! Podemos te mandar collab?": "¡AMAMOS tu video! ¿Podemos enviarte una collab?",
+    "Adoramos o trabalho, o resultado ficou muito bom!": "¡Nos encantó el trabajo, el resultado quedó muy bien!",
+    "Adorei a edição, cuidado com as cores da marca, fez a conexão que precisávamos.": "Me encantó la edición y el cuidado con los colores de la marca. Logró la conexión que necesitábamos.",
+    "Ameiii! Ficou o máximo!": "¡Me encantó! ¡Quedó increíble!",
+    "Arquitetura, decoração e casa": "Arquitectura, decoración y hogar",
+    "Produtor de vídeo": "Productor de video",
     "Descreva aqui o resultado da campanha (exemplo: aumento de vendas).": "Describe aquí el resultado de la campaña (ejemplo: aumento de ventas).",
     "Descreva aqui o resultado da campanha (exemplo: novos seguidores).": "Describe aquí el resultado de la campaña (ejemplo: nuevos seguidores).",
     "Descreva aqui o resultado da campanha (exemplo: retorno do anúncio).": "Describe aquí el resultado de la campaña (ejemplo: retorno del anuncio).",
