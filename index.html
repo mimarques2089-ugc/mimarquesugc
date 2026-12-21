@@ -919,9 +919,6 @@
       </div>
       <ul class="metricas" id="metricas"></ul>
 
-      <p class="subtitulo revelar" data-i18n>resultados de campanha</p>
-      <ul class="resultados" id="resultados"></ul>
-
       <p class="subtitulo revelar" data-i18n>o que as marcas dizem</p>
       <ul class="depoimentos" id="depoimentos"></ul>
     </div>
@@ -1293,7 +1290,7 @@ $("#metricas").innerHTML = METRICAS.map((m) =>
     <strong class="metrica-num">${m.prefixo ? `<span class="extra">${esc(m.prefixo)}</span>` : ""}<span class="contador" data-alvo="${m.valor}" data-prefixo="" data-sufixo="">${fmt(m.valor)}</span>${m.sufixo ? `<span class="extra mil" data-i18n>${esc(m.sufixo.trim())}</span>` : ""}</strong>
     <span class="metrica-rotulo" data-i18n>${esc(m.rotulo)}</span>
   </li>`).join("");
-$("#resultados").innerHTML = RESULTADOS.map((r) => `
+if ($("#resultados")) $("#resultados").innerHTML = RESULTADOS.map((r) => `
   <li class="cartao resultado revelar">
     <span class="marca" data-i18n>${esc(r.marca)}</span>
     <strong>${esc(r.numero)}</strong>
