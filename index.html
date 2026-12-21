@@ -741,7 +741,7 @@ const MARCAS = [
    Os números são as reproduções que o Instagram mostrava em 15/12/2026. */
 const DESTAQUES = [
   {
-    youtube: "",
+    youtube: "https://youtube.com/shorts/Ef7wfLOm7Qw",
     link: "https://www.instagram.com/p/Dg26Ecmxzjb/",
     capa: "capas/capa-video-3.jpg",
     numero: "+1 mil",
@@ -749,15 +749,15 @@ const DESTAQUES = [
     marca: "Saviora"
   },
   {
-    youtube: "",
-    link: "https://www.instagram.com/p/DgYA4GeIk46/",
-    capa: "capas/capa-video-2.jpg",
-    numero: "+1,1 mil",
-    rotulo: "views no reels",
-    marca: "Creators Academy"
+    youtube: "https://youtube.com/shorts/2UdWYSzWszw",
+    link: "",
+    capa: "capas/capa-cafe-evolutto.jpg",
+    numero: "",
+    rotulo: "",
+    marca: "Café Evolutto"
   },
   {
-    youtube: "",
+    youtube: "https://youtube.com/shorts/Rq0aFslBm-A",
     link: "https://www.instagram.com/p/DgbZWchxL_n/",
     capa: "capas/capa-video-1.jpg",
     numero: "+610",
@@ -901,8 +901,8 @@ $("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => {
   const capa = d.capa ? `<img src="${esc(d.capa)}" alt="Capa do vídeo para a ${esc(d.marca)}" loading="lazy">` : `<span class="legenda">capa do vídeo 9:16</span>`;
   const info = `
     <div class="info">
-      <div class="numero">${esc(d.numero)}</div>
-      <div class="rotulo">${esc(d.rotulo)}</div>
+      ${d.numero ? `<div class="numero">${esc(d.numero)}</div>` : ""}
+      ${d.rotulo ? `<div class="rotulo">${esc(d.rotulo)}</div>` : ""}
       <h3>${esc(d.marca)}</h3>
       <span class="abrir">${yt ? "toque para assistir" : "assistir no Instagram"}</span>
     </div>`;
