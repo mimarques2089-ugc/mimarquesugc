@@ -726,6 +726,8 @@
   .carimbo.tem-logo img,.carimbo.logo-branca img{filter:brightness(0) invert(1);opacity:.88}
   .grupo-carimbos,.trilho{gap:2.2rem}
   .grupo-carimbos li+li{position:relative}
+  .carimbo.tem-logo{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .carimbo.tem-logo img{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;display:block}
   .grupo-carimbos li+li::before{content:"";position:absolute;left:-1.1rem;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--verde);opacity:.7}
   @media (max-width:560px){.carimbo,.carimbo.tem-logo{width:120px;height:60px;padding:4px 12px}.grupo-carimbos li+li::before{display:none}}
 
