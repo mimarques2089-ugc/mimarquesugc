@@ -728,6 +728,8 @@
   .grupo-carimbos li+li{position:relative}
   .carimbo.tem-logo{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
   .carimbo.tem-logo img{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;display:block}
+  .carimbo.tem-logo img[src*="authentic-nutri"]{transform:scale(1.3)}
+  .carimbo.tem-logo img[src*="betterlife"]{transform:scale(1.1)}
   .grupo-carimbos li+li::before{content:"";position:absolute;left:-1.1rem;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--verde);opacity:.7}
   @media (max-width:560px){.carimbo,.carimbo.tem-logo{width:120px;height:60px;padding:4px 12px}.grupo-carimbos li+li::before{display:none}}
 
@@ -1088,9 +1090,9 @@ const MARCAS = [
   { nome: "Theoric",         cor: "vermelho", logo: "logos/theoric.svg" },
   { nome: "Pantene",         cor: "cafe",     logo: "logos/pantene.svg" },
   { nome: "Hoomy",           cor: "vermelho", logo: "logos/hoomy.png" },
-  { nome: "Azulim",          cor: "cafe",     logo: "logos/azulim.webp", branca: true },
-  { nome: "Better Life",     cor: "vermelho", logo: "logos/betterlife.png" },
-  { nome: "Authentic Nutri", cor: "cafe",     logo: "logos/authentic-nutri.png", branca: true },
+  { nome: "Azulim",          cor: "cafe",     logo: "logos/azulim-v2.webp", branca: true },
+  { nome: "Better Life",     cor: "vermelho", logo: "logos/betterlife-v2.png" },
+  { nome: "Authentic Nutri", cor: "cafe",     logo: "logos/authentic-nutri-branca.png", branca: true },
   { nome: "Saviora",         cor: "vermelho", logo: "logos/saviora.avif" },
   { nome: "MaxMilhas",       cor: "cafe",     logo: "logos/maxmilhas.png" },
   { nome: "Giorno",          cor: "vermelho", logo: "logos/giorno.png" },
