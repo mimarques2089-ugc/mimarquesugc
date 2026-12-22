@@ -1307,7 +1307,7 @@ $("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => {
 /* Trabalhos + filtros */
 const filtrosEl = $("#filtros");
 const nichosComVideo = NICHOS.filter((n) => TRABALHOS.some((t) => t.nicho === n));
-filtrosEl.innerHTML = nichosComVideo.map((n, i) =>
+filtrosEl.innerHTML = ["Todos", ...nichosComVideo].map((n, i) =>
   `<button type="button" class="filtro" data-nicho="${esc(n)}" aria-pressed="${i === 0}" data-i18n>${esc(n)}</button>`).join("");
 /* Card da galeria. Se a marca estiver na lista MARCAS com logo, aparece o selo redondo
    com a logo no canto da imagem e o nome não é escrito; senão, o nome aparece embaixo.
@@ -1327,8 +1327,6 @@ const cardTrabalho = (t, i) => {
   return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${abre ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
 };
 $("#galeria").innerHTML = TRABALHOS.map(cardTrabalho).join("");
-/* começa mostrando só o primeiro nicho (Beleza) */
-document.querySelectorAll(".trabalho:not(.foto)").forEach((el) => { el.hidden = el.dataset.nicho !== nichosComVideo[0]; });
 $("#galeria-fotos").innerHTML = FOTOS.map((f, i) => {
   const m = MARCAS.find((x) => x.nome.toLowerCase() === String(f.marca).toLowerCase());
   const selo = m && m.logo ? `<span class="selo-marca${m.branca ? " logo-branca" : ""}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></span>` : "";
