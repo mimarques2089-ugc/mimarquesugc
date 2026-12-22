@@ -1135,19 +1135,19 @@ const DESTAQUES = [
     link: "",
     capa: "capas/capa-hoomy.jpg",
     marca: "Hoomy",
-    nicho: "Casa e decoração"
+    nicho: "Casa & Decor"
   },
   {
     youtube: "https://youtube.com/shorts/Rq0aFslBm-A",
     link: "https://www.instagram.com/p/DgbZWchxL_n/",
     capa: "capas/capa-video-1.jpg",
     marca: "Giorno",
-    nicho: "Casa e decoração"
+    nicho: "Casa & Decor"
   }
 ];
 
 /* Nichos dos filtros (a ordem aqui é a ordem dos botões). */
-const NICHOS = ["Beleza", "Haircare", "Moda", "Casa e decoração", "Wellness", "Tech", "Marketplace", "Experiências & Serviços", "Lifestyle"];
+const NICHOS = ["Beleza", "Haircare", "Moda", "Casa & Decor", "Wellness", "Tech", "Marketplace", "Experiências & Serviços", "Lifestyle"];
 
 /* Trabalhos da galeria. "nicho" precisa ser igual a um nome da lista NICHOS.
    O nicho só serve para o filtro (não aparece no card). No card aparecem só o "formato"
@@ -1161,8 +1161,8 @@ const TRABALHOS = [
   { nicho: "Beleza",           formato: "", marca: "Saviora", imagem: "capas/trabalho-saviora-pdrn.jpg", youtube: "https://youtube.com/shorts/pF-va2qnYlM", link: "" },
   { nicho: "Beleza",           formato: "", marca: "Giorno", imagem: "capas/trabalho-giorno-sabonetes.jpg", youtube: "https://youtube.com/shorts/wbz_oWT6yKw", link: "" },
   { nicho: "Beleza",           formato: "", marca: "Parfum Brasil", imagem: "capas/trabalho-parfum-brasil.jpg", youtube: "https://youtube.com/shorts/0Qwv5l2RG9I", link: "" },
-  { nicho: "Casa e decoração", formato: "", marca: "Giorno",   imagem: "capas/trabalho-giorno-vela.jpg", youtube: "https://youtube.com/shorts/fZfEdsvM0IU", link: "" },
-  { nicho: "Casa e decoração", formato: "", marca: "Essência Crochê", imagem: "capas/trabalho-croche.jpg", youtube: "https://youtube.com/shorts/i6Hu78uKB5c", link: "" },
+  { nicho: "Casa & Decor", formato: "", marca: "Giorno",   imagem: "capas/trabalho-giorno-vela.jpg", youtube: "https://youtube.com/shorts/fZfEdsvM0IU", link: "" },
+  { nicho: "Casa & Decor", formato: "", marca: "Essência Crochê", imagem: "capas/trabalho-croche.jpg", youtube: "https://youtube.com/shorts/i6Hu78uKB5c", link: "" },
   { nicho: "Wellness",         formato: "", marca: "SOW", imagem: "capas/trabalho-sow-suplemento.jpg", youtube: "https://youtube.com/shorts/Vjz1TWktPxE", link: "" },
   { nicho: "Wellness",         formato: "", marca: "SOW", imagem: "capas/trabalho-suplementacao.jpg", youtube: "https://youtube.com/shorts/cTUa1OhaEOw", link: "" },
   { nicho: "Tech",             formato: "", marca: "MaxMilhas", imagem: "capas/trabalho-maxmilhas.jpg", youtube: "https://youtube.com/shorts/E4eGbOqU7lo", link: "" },
@@ -1604,7 +1604,7 @@ const I18N = {
     "Skincare": "Skincare",
     "Moda": "Fashion",
     "Comida": "Food",
-    "Casa e decoração": "Home & decor",
+    "Casa & Decor": "Home & Decor",
     "Fitness": "Fitness",
     "Viagem": "Travel",
     "Tecnologia": "Tech",
@@ -1736,7 +1736,7 @@ const I18N = {
     "Skincare": "Skincare",
     "Moda": "Moda",
     "Comida": "Comida",
-    "Casa e decoração": "Hogar y decoración",
+    "Casa & Decor": "Hogar & Deco",
     "Fitness": "Fitness",
     "Viagem": "Viajes",
     "Tecnologia": "Tecnología",
@@ -1814,7 +1814,7 @@ const FRASES = {
   es: { video: "Ver el video de {m} aquí en la página", capa: "Portada del video para {m}", conteudo: "Contenido para {m}", abrir: "Abrir el video de {m} (se abre en una pestaña nueva)" }
 };
 const LANG_HTML = { pt: "pt-BR", en: "en", es: "es" };
-const normaliza = (t) => String(t).replace(/\s+/g, " ").trim();
+const normaliza = (t) => String(t).replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 let idioma = "pt";
 /* traduz um texto em português para o idioma atual ("Marca 01" e "Cliente 01" também) */
 const T = (pt) => {
