@@ -789,6 +789,18 @@
   .depoimento figcaption strong{font-family:var(--serifa);font-size:1.15rem;font-weight:600;color:var(--texto)}
   .depoimento figcaption span span{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
   .bloco-fotos{margin-top:3.5rem}
+
+  /* ============ pincelada rosé atrás das palavras manuscritas ============ */
+  :root{--pincel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M6 22c18-9 52-13 96-12 50 1 92-3 136-2 22 0 40 3 56 8 3 2 1 6-3 6-30-3-58 0-92 3-46 3-96 5-142 4-22 0-40-1-50-3-5-1-4-3-1-4z' fill='%23c99a94' fill-opacity='.3'/%3E%3Cpath d='M20 27c40-4 90-5 140-6 46 0 86 1 120 4' stroke='%23c99a94' stroke-width='3' stroke-linecap='round' fill='none' opacity='.25'/%3E%3C/svg%3E")}
+  .palavra-mao,.capa .lead em,.subtitulo,.cidade,.capa h1 span,.assinatura{
+    background-image:var(--pincel);background-repeat:no-repeat;
+    background-size:100% .5em;background-position:0 78%;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
+  .palavra-mao,.capa .lead em,.subtitulo,.cidade{background-blend-mode:normal}
+  .capa h1 span{width:fit-content;padding:0 .12em;background-size:100% .38em}
+  .subtitulo,.cidade,.assinatura{display:inline-block;padding:0 .15em}
+  .palavra-mao,.capa .lead em{padding:0 .1em}
 </style>
 </head>
 <body>
