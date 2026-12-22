@@ -508,19 +508,24 @@
   .card-video .midia{border-radius:18px}
   .faixa-video{
     position:absolute;left:14px;right:14px;bottom:14px;z-index:1;padding:.85rem 1.1rem .9rem;border-radius:14px;
-    background:rgba(42,36,33,.5);border:1px solid rgba(255,255,255,.28);
-    -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+    background:rgba(42,36,33,.42);border:1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);
   }
   .faixa-video h3{font-size:1.55rem;font-weight:600;line-height:1.15;margin:0;color:#fff}
   .faixa-video p{font-size:.88rem;line-height:1.35;margin:.15rem 0 0;color:rgba(255,255,255,.92)}
   .play{width:64px;height:64px;border:1px solid rgba(255,255,255,.55);background:rgba(42,36,33,.3);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .play::before{margin-left:5px;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+  /* mouse em cima do play: ganha a cor rosé */
+  .play{transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
+  @media (hover:hover){.play:hover{background:rgba(176,112,122,.92);border-color:rgba(255,255,255,.8)}}
+  .botao-play:focus-visible .play{background:rgba(176,112,122,.92)}
 
   /* trabalhos */
   .filtro{background:transparent;color:var(--texto);border:1px solid rgba(42,36,33,.2);font-weight:500;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
   .filtro[aria-pressed="true"]{background:var(--cafe);border-color:var(--cafe)}
   .trabalho .tag{color:var(--taupe);font-weight:600}
-  .trabalho h3{font-size:1.2rem}
+  .trabalho h3{font-size:1.2rem;margin:.65rem .3rem .25rem}
+  .galeria-vazia{text-align:center;color:var(--texto-suave);padding:2.5rem 1rem;margin:0}
   .selo-marca{border:0;box-shadow:0 6px 16px rgba(42,36,33,.2)}
   .selo-marca.logo-branca img{filter:brightness(0)}
 
@@ -943,6 +948,7 @@
       </div>
       <div class="filtros revelar" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho" data-i18n-attr="aria-label"></div>
       <ul class="galeria" id="galeria" aria-live="polite"></ul>
+      <p class="galeria-vazia" id="galeria-vazia" data-i18n hidden>Novos vídeos em breve.</p>
 
       <p class="subtitulo revelar bloco-fotos" data-i18n>fotos</p>
       <ul class="galeria galeria-fotos" id="galeria-fotos"></ul>
@@ -1152,6 +1158,9 @@ const NICHOS = ["Beleza", "Haircare", "Moda", "Casa e decoração", "Wellness", 
 const TRABALHOS = [
   { nicho: "Haircare",         formato: "", marca: "Theoric",     imagem: "capas/trabalho-theoric-shampoo.jpg", youtube: "https://youtube.com/shorts/7Hflsy1b4dY", link: "" },
   { nicho: "Beleza",           formato: "", marca: "Kiko Milano", imagem: "capas/trabalho-kiko-gloss.jpg",      youtube: "https://youtube.com/shorts/c6DcMTcnrwc", link: "" },
+  { nicho: "Beleza",           formato: "", marca: "Saviora", imagem: "capas/trabalho-saviora-pdrn.jpg", youtube: "https://youtube.com/shorts/pF-va2qnYlM", link: "" },
+  { nicho: "Beleza",           formato: "", marca: "Giorno", imagem: "capas/trabalho-giorno-sabonetes.jpg", youtube: "https://youtube.com/shorts/wbz_oWT6yKw", link: "" },
+  { nicho: "Beleza",           formato: "", marca: "Parfum Brasil", imagem: "capas/trabalho-parfum-brasil.jpg", youtube: "https://youtube.com/shorts/0Qwv5l2RG9I", link: "" },
   { nicho: "Casa e decoração", formato: "", marca: "Giorno",   imagem: "capas/trabalho-giorno-vela.jpg", youtube: "https://youtube.com/shorts/fZfEdsvM0IU", link: "" },
   { nicho: "Casa e decoração", formato: "", marca: "Essência Crochê", imagem: "capas/trabalho-croche.jpg", youtube: "https://youtube.com/shorts/i6Hu78uKB5c", link: "" },
   { nicho: "Wellness",         formato: "", marca: "SOW", imagem: "capas/trabalho-sow-suplemento.jpg", youtube: "https://youtube.com/shorts/Vjz1TWktPxE", link: "" },
@@ -1310,23 +1319,20 @@ $("#destaques-grid").innerHTML = DESTAQUES.map((d, i) => {
 
 /* Trabalhos + filtros */
 const filtrosEl = $("#filtros");
-const nichosComVideo = NICHOS.filter((n) => TRABALHOS.some((t) => t.nicho === n));
+/* nichos sem vídeo ficam escondidos, menos os desta lista (aparecem com o aviso "em breve") */
+const NICHOS_SEMPRE = ["Marketplace"];
+const nichosComVideo = NICHOS.filter((n) => NICHOS_SEMPRE.includes(n) || TRABALHOS.some((t) => t.nicho === n));
 filtrosEl.innerHTML = ["Todos", ...nichosComVideo].map((n, i) =>
   `<button type="button" class="filtro" data-nicho="${esc(n)}" aria-pressed="${i === 0}" data-i18n>${esc(n)}</button>`).join("");
-/* Card da galeria. Se a marca estiver na lista MARCAS com logo, aparece o selo redondo
-   com a logo no canto da imagem e o nome não é escrito; senão, o nome aparece embaixo.
+/* Card da galeria: o nome da marca aparece escrito embaixo do vídeo.
    Com "youtube" preenchido aparece o play e o vídeo toca no próprio card. */
 const cardTrabalho = (t, i) => {
-  const m = MARCAS.find((x) => x.nome.toLowerCase() === String(t.marca).toLowerCase());
   const yt = idYoutube(t.youtube);
-  const selo = m && m.logo
-    ? `<span class="selo-marca${m.branca ? " logo-branca" : ""}"><img src="${esc(m.logo)}" alt="${esc(m.nome)}" loading="lazy" decoding="async"></span>`
-    : "";
   const midia = `<div class="midia" style="background:${DEGRADES[i % DEGRADES.length]}">
       ${t.imagem ? (t.marca ? `<img src="${esc(t.imagem)}" alt="Conteúdo para ${esc(t.marca)}" data-frase="alt:conteudo" data-m="${esc(t.marca)}" loading="lazy">` : `<img src="${esc(t.imagem)}" alt="" loading="lazy">`) : (yt ? "" : `<span class="legenda" data-i18n>foto 4:5</span>`)}
-      ${selo}${yt ? botaoPlay(yt, t.marca) : ""}
+      ${yt ? botaoPlay(yt, t.marca) : ""}
     </div>`;
-  const corpo = `${midia}${t.formato ? `<span class="tag">${esc(t.formato)}</span>` : ""}${selo || !t.marca ? "" : `<h3 data-i18n>${esc(t.marca)}</h3>`}`;
+  const corpo = `${midia}${t.formato ? `<span class="tag">${esc(t.formato)}</span>` : ""}${!t.marca ? "" : `<h3 data-i18n>${esc(t.marca)}</h3>`}`;
   const abre = t.link && !yt;
   return `<li class="cartao trabalho" data-nicho="${esc(t.nicho)}">${abre ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="text-decoration:none;display:block">${corpo}</a>` : corpo}</li>`;
 };
@@ -1344,6 +1350,7 @@ filtrosEl.addEventListener("click", (e) => {
   document.querySelectorAll(".trabalho:not(.foto)").forEach((el) => {
     el.hidden = !(nicho === "Todos" || el.dataset.nicho === nicho);
   });
+  $("#galeria-vazia").hidden = nicho === "Todos" || TRABALHOS.some((t) => t.nicho === nicho);
 });
 
 /* Serviços */
@@ -1578,6 +1585,7 @@ const I18N = {
     'Um pouco de tudo que <span class="palavra-mao">eu amo criar</span>': 'A little of everything <span class="palavra-mao">I love to create</span>',
     "Filtrar trabalhos por nicho": "Filter work by niche",
     "Todos": "All",
+    "Novos vídeos em breve.": "New videos coming soon.",
     "Beleza": "Beauty",
     "Skincare": "Skincare",
     "Moda": "Fashion",
@@ -1703,6 +1711,7 @@ const I18N = {
     'Um pouco de tudo que <span class="palavra-mao">eu amo criar</span>': 'Un poco de todo lo que <span class="palavra-mao">amo crear</span>',
     "Filtrar trabalhos por nicho": "Filtrar trabajos por nicho",
     "Todos": "Todos",
+    "Novos vídeos em breve.": "Nuevos videos muy pronto.",
     "Beleza": "Belleza",
     "Skincare": "Skincare",
     "Moda": "Moda",
