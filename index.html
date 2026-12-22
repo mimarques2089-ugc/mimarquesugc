@@ -806,6 +806,15 @@
   .capa h1 span{width:fit-content;padding:0 .12em;background-size:100% .38em}
   .subtitulo,.cidade,.assinatura{display:inline-block;padding:0 .15em}
   .palavra-mao,.capa .lead em{padding:0 .1em}
+
+  /* ============ topo com mais presença: idiomas em negrito e @ mais escuro ============ */
+  .idioma{font-size:.86rem;font-weight:800;letter-spacing:.12em;color:#5a4c45}
+  .idioma:hover,.idioma[aria-pressed="true"]{color:#14100e}
+  .idioma[aria-pressed="true"]::after{height:2px;right:calc(.3rem + .12em)}
+  .logo{color:#14100e;font-weight:700}
+  .logo .mini-selo{color:#14100e;border:1.5px solid #14100e}
+  .logo .mini-selo svg{stroke-width:2}
+  @media (max-width:560px){.idioma{font-size:.8rem;letter-spacing:.03em;padding:.45rem .16rem}.idioma[aria-pressed="true"]::after{left:.16rem;right:.16rem}}
 </style>
 </head>
 <body>
